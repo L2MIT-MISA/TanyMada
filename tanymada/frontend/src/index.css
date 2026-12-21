@@ -1,0 +1,15 @@
+body { font-family: system-ui, sans-serif; margin: 0; color: #1f2937; }
+header.top { background: #14532d; padding: 12px 16px; }
+header.top a { color: white; text-decoration: none; font-weight: bold; }
+nav.area { display: flex; gap: 16px; flex-wrap: wrap; align-items: center; padding: 10px 16px; background: #dcfce7; }
+nav.area strong { margin-right: 8px; }
+main { padding: 16px; }
+input, select, button { margin: 4px 6px 4px 0; padding: 6px 10px; }
+.carte { height: 70vh; width: 100%; }
+.cartes { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.carte-perso { display: block; border: 2px solid; border-radius: 12px; padding: 16px; text-decoration: none; color: inherit; background: white; }
+.carte-perso:hover { box-shadow: 0 4px 14px rgba(0,0,0,.2); }
+.carte-perso h3 { margin: 4px 0 8px; }
+.carte-perso small { color: #6b7280; }
+.carte-perso .badge { display: inline-block; color: white; border-radius: 999px; padding: 2px 10px; font-size: 13px; }
+.carte-perso .ouvrir { display: block; margin-top: 12px; font-weight: bold; }

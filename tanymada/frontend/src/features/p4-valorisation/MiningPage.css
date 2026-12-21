@@ -1,0 +1,55 @@
+/* Disposition de la page « Exploitation minière » : carte à gauche, résultats à droite */
+
+.mines-grille {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.mines-grille > * { min-width: 0; } /* évite que la carte déborde de sa colonne */
+
+.mines-barre { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+
+.panneau {
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 14px;
+  background: white;
+}
+.panneau h3 { margin: 0 0 10px; }
+.panneau .discret { color: #6b7280; }
+.panneau .erreur { color: #dc2626; }
+
+.liste-indices { list-style: none; padding: 0; margin: 0 0 14px; }
+.liste-indices li { padding: 10px 0; border-bottom: 1px solid #e5e7eb; }
+.liste-indices li:last-child { border-bottom: none; }
+.liste-indices .detail { color: #6b7280; font-size: 0.85rem; }
+
+.badge-statut {
+  display: inline-block; 
+  margin-left: 6px; 
+  padding: 1px 8px;
+  border: 1px solid #d1d5db; border-radius: 999px; font-size: 0.75rem;
+}
+.badge-statut.permis_recherche 
+{      color: #b45309; 
+       border-color: #f59e0b; 
+}
+.badge-statut.permis_exploitation 
+{   color: #15803d; 
+    border-color: #22c55e; 
+}
+
+/* L'avertissement légal est TOUJOURS visible */
+.avertissement {
+  background: #fef3c7;
+  border-left: 4px solid #f59e0b;
+  color: #78350f;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 800px) {
+  .mines-grille { grid-template-columns: 1fr; }
+}

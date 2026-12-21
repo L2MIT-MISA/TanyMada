@@ -1,0 +1,14 @@
+node_modules/
+dist/
+target/
+.env
+*.log
+.DS_Store
+# mot de passe de la base de données PERSONNEL : jamais dans Git
+backend/src/main/resources/db.properties
+# fichiers d'IDE
+.idea/
+.vscode/
+.classpath
+.project
+.settings/

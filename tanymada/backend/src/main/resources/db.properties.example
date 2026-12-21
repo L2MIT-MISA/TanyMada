@@ -1,0 +1,5 @@
+# Copie ce fichier en "db.properties" (même dossier) et mets TES valeurs.
+# db.properties est ignoré par Git : chacun a sa propre base locale.
+db.url=jdbc:postgresql://localhost:5432/tanymada_dev
+db.user=postgres
+db.password=ton_mot_de_passe
