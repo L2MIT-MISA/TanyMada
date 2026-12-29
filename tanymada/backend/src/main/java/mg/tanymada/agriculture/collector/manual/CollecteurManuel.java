@@ -26,25 +26,9 @@ public class CollecteurManuel {
         for (Map.Entry<String, Double> entree
                 : mesuresManuelles.entrySet()) {
 
-            String indicateur = entree.getKey();
-            Double valeur = entree.getValue();
-
-            if (indicateur == null || indicateur.isBlank()) {
-                throw new IllegalArgumentException(
-                    "Un indicateur manuel possède un nom invalide."
-                );
-            }
-
-            if (valeur == null || !Double.isFinite(valeur)) {
-                throw new IllegalArgumentException(
-                    "Valeur manuelle invalide pour : " + indicateur
-                );
-            }
-
-            profil.ajouterMesure(
-                indicateur,
-                valeur,
-                "SAISIE_MANUELLE"
+            profil.ajouterMesureManuelle(
+                entree.getKey(),
+                entree.getValue()
             );
         }
 

@@ -18,19 +18,12 @@ public class CollecteurAutomatique {
     private final CopernicusDemClient terrainClient;
 
     public CollecteurAutomatique() {
-        this.meteoClient = new OpenMeteoClient();
-        this.terrainClient = new CopernicusDemClient();
+        this(new OpenMeteoClient(), new CopernicusDemClient());
     }
 
     public CollecteurAutomatique(
             OpenMeteoClient meteoClient,
             CopernicusDemClient terrainClient) {
-
-        if (meteoClient == null || terrainClient == null) {
-            throw new IllegalArgumentException(
-                "Les clients d'acquisition sont obligatoires."
-            );
-        }
 
         this.meteoClient = meteoClient;
         this.terrainClient = terrainClient;
@@ -43,9 +36,6 @@ public class CollecteurAutomatique {
             LocalDate dateFin)
             throws IOException, InterruptedException {
 
-        validerCoordonnees(latitude, longitude);
-        validerPeriode(dateDebut, dateFin);
-
         ProfilEnvironnemental profil =
             new ProfilEnvironnemental(
                 latitude,
@@ -54,32 +44,8 @@ public class CollecteurAutomatique {
                 dateFin
             );
 
-        collecterMeteo(
-            profil,
-            latitude,
-            longitude,
-            dateDebut,
-            dateFin
-        );
-
-        collecterTerrain(
-            profil,
-            latitude,
-            longitude
-        );
-
-        return profil;
-    }
-
-    private void collecterMeteo(
-            ProfilEnvironnemental profil,
-            double latitude,
-            double longitude,
-            LocalDate dateDebut,
-            LocalDate dateFin)
-            throws IOException, InterruptedException {
-
-        OpenMeteoWeatherData donnees =
+        // Acquisition météorologique.
+        OpenMeteoWeatherData donneesMeteo =
             meteoClient.recupererDonnees(
                 latitude,
                 longitude,
@@ -88,116 +54,69 @@ public class CollecteurAutomatique {
             );
 
         WeatherIndicators indicateurs =
-            WeatherIndicators.calculer(donnees);
+            WeatherIndicators.calculer(donneesMeteo);
 
-        Map<String, Double> mesures =
-            indicateurs.versMesuresMoteur(donnees);
+        Map<String, Double> mesuresMeteo =
+            indicateurs.versMesuresMoteur(donneesMeteo);
 
-        if (mesures != null) {
-            for (Map.Entry<String, Double> mesure
-                    : mesures.entrySet()) {
+        if (mesuresMeteo != null) {
+            for (Map.Entry<String, Double> entree
+                    : mesuresMeteo.entrySet()) {
 
-                profil.ajouterMesure(
-                    mesure.getKey(),
-                    mesure.getValue(),
+                profil.ajouterMesureAutomatique(
+                    entree.getKey(),
+                    entree.getValue(),
                     "OPEN_METEO"
                 );
             }
         }
-    }
 
-    private void collecterTerrain(
-            ProfilEnvironnemental profil,
-            double latitude,
-            double longitude)
-            throws IOException, InterruptedException {
-
+        // Acquisition topographique.
         TerrainData terrain =
-            terrainClient.recupererTerrain(
-                latitude,
-                longitude
-            );
+            terrainClient.recupererTerrain(latitude, longitude);
 
-        profil.ajouterMesure(
+        profil.ajouterMesureAutomatique(
             "altitude",
             terrain.getAltitudeCentre(),
             "COPERNICUS_DEM_GLO90"
         );
 
-        profil.ajouterMesure(
+        profil.ajouterMesureAutomatique(
             "altitude_min",
             terrain.getAltitudeMin(),
             "COPERNICUS_DEM_GLO90"
         );
 
-        profil.ajouterMesure(
+        profil.ajouterMesureAutomatique(
             "altitude_max",
             terrain.getAltitudeMax(),
             "COPERNICUS_DEM_GLO90"
         );
 
-        profil.ajouterMesure(
+        profil.ajouterMesureAutomatique(
             "altitude_moyenne",
             terrain.getAltitudeMoyenne(),
             "COPERNICUS_DEM_GLO90"
         );
 
-        profil.ajouterMesure(
+        profil.ajouterMesureAutomatique(
             "amplitude_relief",
             terrain.getAmplitudeRelief(),
             "COPERNICUS_DEM_GLO90"
         );
 
-        profil.ajouterMesure(
+        profil.ajouterMesureAutomatique(
             "pente",
             terrain.getPenteDegres(),
             "COPERNICUS_DEM_GLO90"
         );
 
-        profil.ajouterMesure(
+        profil.ajouterMesureAutomatique(
             "pente_pourcentage",
             terrain.getPentePourcentage(),
             "COPERNICUS_DEM_GLO90"
         );
-    }
 
-    private void validerCoordonnees(
-            double latitude,
-            double longitude) {
-
-        if (!Double.isFinite(latitude)
-                || latitude < -90
-                || latitude > 90) {
-
-            throw new IllegalArgumentException(
-                "Latitude invalide."
-            );
-        }
-
-        if (!Double.isFinite(longitude)
-                || longitude < -180
-                || longitude > 180) {
-
-            throw new IllegalArgumentException(
-                "Longitude invalide."
-            );
-        }
-    }
-
-    private void validerPeriode(
-            LocalDate dateDebut,
-            LocalDate dateFin) {
-
-        if (dateDebut == null || dateFin == null) {
-            throw new IllegalArgumentException(
-                "Les dates de début et de fin sont obligatoires."
-            );
-        }
-
-        if (dateDebut.isAfter(dateFin)) {
-            throw new IllegalArgumentException(
-                "La date de début doit précéder la date de fin."
-            );
-        }
+        return profil;
     }
 }
