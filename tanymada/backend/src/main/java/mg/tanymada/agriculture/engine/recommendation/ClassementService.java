@@ -5,9 +5,18 @@ import java.util.List;
 
 public class ClassementService {
 
+    /*
+     * Signature historique conservée.
+     */
     public ResultatClassement rankCultures(
             List<ResultatCulture> resultatsCultures,
             int limite) {
+
+        if (resultatsCultures == null) {
+            throw new IllegalArgumentException(
+                    "La liste des résultats est absente."
+            );
+        }
 
         if (limite < 1) {
             throw new IllegalArgumentException(
@@ -15,58 +24,106 @@ public class ClassementService {
             );
         }
 
-        List<ResultatCulture> culturesEvaluees = new ArrayList<>();
-        List<ResultatCulture> culturesNonEvaluees = new ArrayList<>();
+        List<ResultatCulture> culturesEvaluees =
+                new ArrayList<>();
 
-        // 1. Séparer les cultures évaluables des autres.
+        List<ResultatCulture> culturesNonEvaluees =
+                new ArrayList<>();
+
+        List<ResultatCulture> culturesAdmissibles =
+                new ArrayList<>();
+
+        List<ResultatCulture> culturesAConfirmer =
+                new ArrayList<>();
+
+        /*
+         * 1. Séparer les résultats.
+         */
         for (ResultatCulture resultat : resultatsCultures) {
+
+            if (resultat == null) {
+                throw new IllegalArgumentException(
+                        "Un résultat de culture est absent."
+                );
+            }
 
             if (resultat.getScoreFinal() == null) {
                 culturesNonEvaluees.add(resultat);
-            } else {
-                culturesEvaluees.add(resultat);
+                continue;
+            }
+
+            culturesEvaluees.add(resultat);
+
+            if (resultat.isRecommandable()) {
+                culturesAdmissibles.add(resultat);
+
+            } else if (ResultatCulture.STATUT_A_CONFIRMER.equals(
+                    resultat.getStatutRecommandation())) {
+
+                culturesAConfirmer.add(resultat);
             }
         }
 
-        // 2. Classer les cultures par score décroissant.
-        // Le tri par insertion conserve l'ordre initial en cas d'égalité.
-        for (int i = 1; i < culturesEvaluees.size(); i++) {
+        /*
+         * 2. Trier le classement complet.
+         */
+        trierParScore(culturesEvaluees);
 
-            ResultatCulture element = culturesEvaluees.get(i);
-            int j = i - 1;
-
-            while (j >= 0
-                    && culturesEvaluees.get(j).getScoreFinal()
-                            < element.getScoreFinal()) {
-
-                culturesEvaluees.set(j + 1, culturesEvaluees.get(j));
-                j--;
-            }
-
-            culturesEvaluees.set(j + 1, element);
-        }
-
-        // 3. Attribuer les positions.
+        /*
+         * 3. Attribuer les rangs globaux.
+         */
         for (int i = 0; i < culturesEvaluees.size(); i++) {
             culturesEvaluees.get(i).setClassement(i + 1);
         }
 
-        // 4. Sélectionner les meilleures cultures.
-        List<ResultatCulture> recommandations = new ArrayList<>();
+        /*
+         * 4. Trier les cultures admissibles.
+         */
+        trierParScore(culturesAdmissibles);
+
+        /*
+         * 5. Sélectionner les recommandations confirmées.
+         */
+        List<ResultatCulture> recommandations =
+                new ArrayList<>();
 
         int nombreRecommandations = Math.min(
                 limite,
-                culturesEvaluees.size()
+                culturesAdmissibles.size()
         );
 
         for (int i = 0; i < nombreRecommandations; i++) {
-            recommandations.add(culturesEvaluees.get(i));
+            recommandations.add(culturesAdmissibles.get(i));
         }
 
         return new ResultatClassement(
                 culturesEvaluees,
                 recommandations,
-                culturesNonEvaluees
+                culturesNonEvaluees,
+                culturesAConfirmer
         );
+    }
+
+    /*
+     * Tri stable par score final décroissant.
+     */
+    private void trierParScore(
+            List<ResultatCulture> cultures) {
+
+        for (int i = 1; i < cultures.size(); i++) {
+
+            ResultatCulture element = cultures.get(i);
+            int j = i - 1;
+
+            while (j >= 0
+                    && cultures.get(j).getScoreFinal()
+                            < element.getScoreFinal()) {
+
+                cultures.set(j + 1, cultures.get(j));
+                j--;
+            }
+
+            cultures.set(j + 1, element);
+        }
     }
 }

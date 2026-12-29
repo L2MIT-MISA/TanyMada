@@ -12,8 +12,10 @@ import mg.tanymada.agriculture.models.catalogue.*;
 
 public class EvaluationService {
 
-    private ScoringService scoringService;
-    private ClassementService classementService;
+    private final ScoringService scoringService;
+    private final ClassementService classementService;
+
+    private static final double COUVERTURE_MINIMALE = 0.70;
 
     public EvaluationService() {
         this.scoringService = new ScoringService();
@@ -21,7 +23,7 @@ public class EvaluationService {
     }
 
     /*
-     * Évalue une seule culture selon les caractéristiques du terrain.
+     * Évalue une seule culture.
      */
     public ResultatCulture evaluateCrop(
             String codeCulture,
@@ -30,41 +32,47 @@ public class EvaluationService {
             Map<String, GroupeCriteres> groupesCriteres,
             Set<String> criteresEliminatoires) {
 
-        // 1. Calculer les scores individuels.
+        if (codeCulture == null || codeCulture.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Le code de culture est obligatoire."
+            );
+        }
+
         ResultatCriteres resultatCriteres =
                 scoringService.scoringCriteres(
                         mesuresTerrain,
                         exigencesCulture
                 );
 
-        Map<String, Double> scoresCriteres =
-                resultatCriteres.getScoresCriteres();
-
-        // 2. Calculer le score global.
         ResultatScoring resultatGlobal =
                 scoringService.scoringCulture(
-                        scoresCriteres,
+                        resultatCriteres,
                         groupesCriteres,
                         criteresEliminatoires
                 );
 
-        // 3. Construire le résultat complet.
+        String statut = determinerStatut(
+                resultatGlobal
+        );
+
         return new ResultatCulture(
                 codeCulture,
                 resultatGlobal.getScoreBrut(),
                 resultatGlobal.getScoreFinal(),
-                scoresCriteres,
+                resultatCriteres.getScoresCriteres(),
                 resultatCriteres.getCriteresNonEvalues(),
                 resultatGlobal.getScoresGroupes(),
                 resultatGlobal.getCriteresBloquants(),
-                resultatGlobal.getPoidsTotalUtilise()
+                resultatGlobal.getPoidsTotalUtilise(),
+                resultatGlobal.getTauxCouverture(),
+                resultatGlobal.getTauxCouvertureGroupes(),
+                resultatGlobal.getCriteresEliminatoiresInconnus(),
+                statut
         );
     }
 
-
     /*
-     * Évalue toutes les cultures du catalogue
-     * puis retourne le classement et les recommandations.
+     * Évalue toutes les cultures du catalogue.
      */
     public ResultatClassement evaluateAllCrops(
             Map<String, Double> mesuresTerrain,
@@ -79,11 +87,17 @@ public class EvaluationService {
             );
         }
 
-        List<ResultatCulture> resultatsCultures = new ArrayList<>();
+        if (limite < 1) {
+            throw new IllegalArgumentException(
+                    "La limite de recommandations doit être positive."
+            );
+        }
+
+        List<ResultatCulture> resultatsCultures =
+                new ArrayList<>();
 
         Set<String> codesCultures = new HashSet<>();
 
-        // Parcourir toutes les cultures.
         for (Culture culture : cultures) {
 
             if (culture == null) {
@@ -94,28 +108,38 @@ public class EvaluationService {
 
             String codeCulture = culture.getCode();
 
-            if (codeCulture == null || codeCulture.trim().isEmpty()) {
+            if (codeCulture == null
+                    || codeCulture.trim().isEmpty()) {
+
                 throw new IllegalArgumentException(
                         "Une culture ne possède pas de code."
                 );
             }
 
-            // Vérifier les doublons.
-            if (codesCultures.contains(codeCulture)) {
+            if (!codesCultures.add(codeCulture)) {
                 throw new IllegalArgumentException(
                         "Code de culture dupliqué : " + codeCulture
                 );
             }
 
-            codesCultures.add(codeCulture);
+            if (culture.getExigences() == null
+                    || culture.getExigences().isEmpty()) {
 
-            // Transformer la liste des exigences en Map.
+                throw new IllegalArgumentException(
+                        "Aucune exigence pour la culture : "
+                                + codeCulture
+                );
+            }
+
             Map<String, ExigenceCulture> exigencesCulture =
                     new LinkedHashMap<>();
 
             for (ExigenceCulture exigence : culture.getExigences()) {
 
-                if (exigence == null || exigence.getCodeCritere() == null) {
+                if (exigence == null
+                        || exigence.getCodeCritere() == null
+                        || exigence.getCodeCritere().trim().isEmpty()) {
+
                     throw new IllegalArgumentException(
                             "Une exigence est invalide pour la culture : "
                                     + codeCulture
@@ -134,7 +158,6 @@ public class EvaluationService {
                 exigencesCulture.put(codeCritere, exigence);
             }
 
-            // Évaluer la culture.
             ResultatCulture resultat = evaluateCrop(
                     codeCulture,
                     mesuresTerrain,
@@ -146,10 +169,34 @@ public class EvaluationService {
             resultatsCultures.add(resultat);
         }
 
-        // Classer les résultats et sélectionner les recommandations.
         return classementService.rankCultures(
                 resultatsCultures,
                 limite
         );
+    }
+
+    /*
+     * Détermine si la culture peut être recommandée.
+     */
+    private String determinerStatut(
+            ResultatScoring resultat) {
+
+        if (resultat.getScoreFinal() == null) {
+            return ResultatCulture.STATUT_NON_EVALUE;
+        }
+
+        if (!resultat.getCriteresBloquants().isEmpty()) {
+            return ResultatCulture.STATUT_BLOQUE;
+        }
+
+        if (!resultat.getCriteresEliminatoiresInconnus().isEmpty()) {
+            return ResultatCulture.STATUT_A_CONFIRMER;
+        }
+
+        if (resultat.getTauxCouverture() < COUVERTURE_MINIMALE) {
+            return ResultatCulture.STATUT_A_CONFIRMER;
+        }
+
+        return ResultatCulture.STATUT_RECOMMANDABLE;
     }
 }

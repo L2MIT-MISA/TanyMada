@@ -1,8 +1,8 @@
 package mg.tanymada.agriculture.engine.scoring;
 
-import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -13,8 +13,7 @@ import mg.tanymada.agriculture.models.catalogue.ExigenceCulture;
 public class ScoringService {
 
     /*
-     * Calcule la compatibilité d'une valeur
-     * avec une plage agronomique.
+     * Calcule la compatibilité d'une valeur avec une plage agronomique.
      */
     public double scoringTrapezoidal(
             double valeur,
@@ -23,7 +22,6 @@ public class ScoringService {
             double c,
             double d) {
 
-        // Vérification des valeurs numériques.
         if (!Double.isFinite(valeur)
                 || !Double.isFinite(a)
                 || !Double.isFinite(b)
@@ -35,212 +33,369 @@ public class ScoringService {
             );
         }
 
-        // Vérification de l'ordre des bornes.
         if (!(a <= b && b <= c && c <= d)) {
             throw new IllegalArgumentException(
                     "Les bornes doivent respecter a <= b <= c <= d."
             );
         }
 
-        // En dehors des limites acceptables.
         if (valeur < a || valeur > d) {
             return 0.0;
         }
 
-        // À l'intérieur de la plage optimale.
         if (valeur >= b && valeur <= c) {
             return 1.0;
         }
 
-        // Progression entre la limite minimale et la plage optimale.
-        if (valeur >= a && valeur < b) {
-            return (valeur - a) / (b - a);
+        if (valeur < b) {
+            if (b == a) {
+                return 1.0;
+            }
+
+            return borner((valeur - a) / (b - a));
         }
 
-        // Dégradation entre la plage optimale et la limite maximale.
-        if (valeur > c && valeur <= d) {
-            return (d - valeur) / (d - c);
+        if (valeur > c) {
+            if (d == c) {
+                return 1.0;
+            }
+
+            return borner((d - valeur) / (d - c));
         }
 
         return 0.0;
     }
 
-
     /*
-     * Calcule le score global d'une culture.
+     * Signature historique conservée pour les anciens appels.
      */
     public ResultatScoring scoringCulture(
             Map<String, Double> scoresCriteres,
             Map<String, GroupeCriteres> groupesCriteres,
             Set<String> criteresEliminatoires) {
 
-        // 1. Vérifier les scores reçus.
-        for (String code : scoresCriteres.keySet()) {
+        Map<String, Double> scores = scoresCriteres == null
+                ? new LinkedHashMap<>()
+                : scoresCriteres;
 
-            Double score = scoresCriteres.get(code);
-
-            if (score == null || !Double.isFinite(score)) {
-                throw new IllegalArgumentException(
-                        "Score invalide pour le critère : " + code
+        ResultatCriteres resultatCriteres =
+                new ResultatCriteres(
+                        scores,
+                        new ArrayList<>(),
+                        scores.keySet()
                 );
-            }
 
-            if (score < 0 || score > 1) {
-                throw new IllegalArgumentException(
-                        "Le score de " + code + " doit être entre 0 et 1."
-                );
-            }
+        return scoringCulture(
+                resultatCriteres,
+                groupesCriteres,
+                criteresEliminatoires
+        );
+    }
+
+    /*
+     * Nouvelle version interne prenant en compte les critères absents.
+     */
+    public ResultatScoring scoringCulture(
+            ResultatCriteres resultatCriteres,
+            Map<String, GroupeCriteres> groupesCriteres,
+            Set<String> criteresEliminatoires) {
+
+        if (resultatCriteres == null) {
+            throw new IllegalArgumentException(
+                    "Le résultat des critères est absent."
+            );
         }
 
-        // 2. Calculer les scores de chaque groupe disponible.
+        if (groupesCriteres == null || groupesCriteres.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Les groupes de critères sont absents."
+            );
+        }
+
+        Map<String, Double> scoresCriteres =
+                resultatCriteres.getScoresCriteres();
+
+        Set<String> criteresAttendus =
+                resultatCriteres.getCriteresAttendus();
+
+        Set<String> eliminatoires = criteresEliminatoires == null
+                ? new LinkedHashSet<>()
+                : criteresEliminatoires;
+
+        verifierScores(scoresCriteres);
+        verifierCriteresAttendus(criteresAttendus, scoresCriteres);
+
         Map<String, Double> scoresGroupes = new LinkedHashMap<>();
-        Map<String, BigDecimal> poidsGroupesUtilises = new LinkedHashMap<>();
+        Map<String, Double> tauxCouvertureGroupes =
+                new LinkedHashMap<>();
 
-        for (String nomGroupe : groupesCriteres.keySet()) {
+        List<String> criteresBloquants = new ArrayList<>();
+        List<String> criteresEliminatoiresInconnus =
+                new ArrayList<>();
 
-            GroupeCriteres groupe = groupesCriteres.get(nomGroupe);
+        /*
+         * 1. Identifier les critères éliminatoires bloquants
+         * et ceux dont l'état reste inconnu.
+         */
+        for (String code : eliminatoires) {
 
-            BigDecimal poids = groupe.getPoids();
-            List<String> criteres = groupe.getCriteres();
-
-            if (poids == null) {
+            if (code == null || code.trim().isEmpty()) {
                 throw new IllegalArgumentException(
-                        "Poids invalide pour le groupe : " + nomGroupe
+                        "Un critère éliminatoire possède un code invalide."
                 );
             }
 
-            if (poids.compareTo(BigDecimal.ZERO) <= 0) {
-                throw new IllegalArgumentException(
-                        "Le poids de " + nomGroupe + " doit être positif."
-                );
-            }
-
-            double sommeScores = 0;
-            int nombreScores = 0;
-
-            // Ignorer les critères dont le score est indisponible.
-            for (String code : criteres) {
-
-                if (scoresCriteres.containsKey(code)) {
-
-                    sommeScores += scoresCriteres.get(code);
-                    nombreScores++;
-                }
-            }
-
-            // Aucun score disponible pour ce groupe.
-            if (nombreScores == 0) {
+            if (!criteresAttendus.contains(code)) {
                 continue;
             }
 
-            double scoreGroupe = sommeScores / nombreScores;
+            if (!scoresCriteres.containsKey(code)) {
+                criteresEliminatoiresInconnus.add(code);
+                continue;
+            }
 
-            scoresGroupes.put(nomGroupe, scoreGroupe);
-            poidsGroupesUtilises.put(nomGroupe, poids);
+            if (scoresCriteres.get(code) == 0.0) {
+                criteresBloquants.add(code);
+            }
         }
 
-        // 3. Vérifier qu'au moins un groupe possède un score.
-        if (scoresGroupes.isEmpty()) {
+        /*
+         * 2. Vérifier l'organisation des critères dans les groupes.
+         */
+        Map<String, String> groupeParCritere = new LinkedHashMap<>();
+
+        double poidsTotalTheorique = 0.0;
+        double poidsTotalUtilise = 0.0;
+        double sommePonderee = 0.0;
+
+        for (Map.Entry<String, GroupeCriteres> entree
+                : groupesCriteres.entrySet()) {
+
+            String nomGroupe = entree.getKey();
+            GroupeCriteres groupe = entree.getValue();
+
+            if (nomGroupe == null || nomGroupe.trim().isEmpty()
+                    || groupe == null
+                    || groupe.getPoids() == null
+                    || groupe.getCriteres() == null) {
+
+                throw new IllegalArgumentException(
+                        "Configuration invalide du groupe : " + nomGroupe
+                );
+            }
+
+            double poids = groupe.getPoids().doubleValue();
+
+            if (!Double.isFinite(poids) || poids <= 0) {
+                throw new IllegalArgumentException(
+                        "Le poids de " + nomGroupe
+                                + " doit être positif et fini."
+                );
+            }
+
+            int nombreAttendus = 0;
+            int nombreEvalues = 0;
+            double sommeScores = 0.0;
+
+            Set<String> criteresDuGroupe = new LinkedHashSet<>();
+
+            for (String code : groupe.getCriteres()) {
+
+                if (code == null || code.trim().isEmpty()) {
+                    throw new IllegalArgumentException(
+                            "Critère invalide dans le groupe : " + nomGroupe
+                    );
+                }
+
+                if (!criteresDuGroupe.add(code)) {
+                    throw new IllegalArgumentException(
+                            "Critère dupliqué dans le groupe "
+                                    + nomGroupe + " : " + code
+                    );
+                }
+
+                if (criteresAttendus.contains(code)) {
+
+                    String ancienGroupe = groupeParCritere.putIfAbsent(
+                            code,
+                            nomGroupe
+                    );
+
+                    if (ancienGroupe != null) {
+                        throw new IllegalArgumentException(
+                                "Le critère " + code
+                                        + " appartient à plusieurs groupes : "
+                                        + ancienGroupe + " et " + nomGroupe
+                        );
+                    }
+
+                    nombreAttendus++;
+
+                    if (scoresCriteres.containsKey(code)) {
+                        nombreEvalues++;
+                        sommeScores += scoresCriteres.get(code);
+                    }
+                }
+            }
+
+            /*
+             * Les groupes sans critère attendu pour cette culture
+             * ne participent pas à son évaluation.
+             */
+            if (nombreAttendus == 0) {
+                continue;
+            }
+
+            poidsTotalTheorique += poids;
+
+            double couvertureGroupe =
+                    (double) nombreEvalues / nombreAttendus;
+
+            tauxCouvertureGroupes.put(
+                    nomGroupe,
+                    arrondir(couvertureGroupe, 4)
+            );
+
+            if (nombreEvalues == 0) {
+                continue;
+            }
+
+            double scoreGroupe = sommeScores / nombreEvalues;
+
+            /*
+             * Le poids réellement utilisé est proportionnel
+             * à la couverture du groupe.
+             */
+            double poidsEffectif = poids * couvertureGroupe;
+
+            scoresGroupes.put(
+                    nomGroupe,
+                    arrondir(scoreGroupe * 100, 2)
+            );
+
+            sommePonderee += scoreGroupe * poidsEffectif;
+            poidsTotalUtilise += poidsEffectif;
+        }
+
+        /*
+         * 3. Vérifier que tous les critères attendus
+         * appartiennent à un groupe.
+         */
+        for (String code : criteresAttendus) {
+
+            if (!groupeParCritere.containsKey(code)) {
+                throw new IllegalStateException(
+                        "Le critère " + code
+                                + " n'appartient à aucun groupe de critères."
+                );
+            }
+        }
+
+        /*
+         * 4. Calculer la couverture globale.
+         */
+        double tauxCouverture = poidsTotalTheorique == 0
+                ? 0.0
+                : poidsTotalUtilise / poidsTotalTheorique;
+
+        /*
+         * 5. Aucun critère disponible.
+         */
+        if (poidsTotalUtilise == 0.0) {
 
             return new ResultatScoring(
                     null,
                     null,
                     new LinkedHashMap<>(),
-                    new ArrayList<>(),
-                    0
+                    criteresBloquants,
+                    0.0,
+                    0.0,
+                    tauxCouvertureGroupes,
+                    criteresEliminatoiresInconnus
             );
         }
 
-        // 4. Calculer la moyenne pondérée des groupes disponibles.
-        double poidsTotal = 0;
-        double sommePonderee = 0;
+        /*
+         * 6. Calcul du score brut et du score final.
+         */
+        double scoreBrut = sommePonderee / poidsTotalUtilise;
 
-        for (String nomGroupe : poidsGroupesUtilises.keySet()) {
-
-            double poids = poidsGroupesUtilises.get(nomGroupe).doubleValue();
-            double score = scoresGroupes.get(nomGroupe);
-
-            sommePonderee += score * poids;
-            poidsTotal += poids;
-        }
-
-        double scoreBrut = sommePonderee / poidsTotal;
-
-        // 5. Identifier les critères éliminatoires non satisfaits.
-        List<String> criteresBloquants = new ArrayList<>();
-
-        for (String code : criteresEliminatoires) {
-
-            if (scoresCriteres.containsKey(code)
-                    && scoresCriteres.get(code) == 0.0) {
-
-                criteresBloquants.add(code);
-            }
-        }
-
-        // 6. Appliquer le plafonnement.
         double scoreFinal = scoreBrut;
 
+        /*
+         * Un blocage confirmé plafonne le score.
+         * Une donnée absente ne provoque pas ce plafonnement.
+         */
         if (!criteresBloquants.isEmpty()) {
             scoreFinal = Math.min(scoreBrut, 0.20);
-        }
-
-        // 7. Convertir les scores des groupes en pourcentages.
-        Map<String, Double> scoresGroupesPourcentage = new LinkedHashMap<>();
-
-        for (String nomGroupe : scoresGroupes.keySet()) {
-
-            double score = scoresGroupes.get(nomGroupe);
-
-            scoresGroupesPourcentage.put(
-                    nomGroupe,
-                    arrondir(score * 100, 2)
-            );
         }
 
         return new ResultatScoring(
                 arrondir(scoreBrut * 100, 2),
                 arrondir(scoreFinal * 100, 2),
-                scoresGroupesPourcentage,
+                scoresGroupes,
                 criteresBloquants,
-                arrondir(poidsTotal, 4)
+                arrondir(poidsTotalUtilise, 4),
+                arrondir(tauxCouverture, 4),
+                tauxCouvertureGroupes,
+                criteresEliminatoiresInconnus
         );
     }
 
-
-
     /*
-    * Calcule la compatibilité de chaque mesure du terrain
-    * avec les exigences d'une culture.
-    */
+     * Calcule la compatibilité de chaque mesure avec
+     * les exigences agronomiques d'une culture.
+     */
     public ResultatCriteres scoringCriteres(
             Map<String, Double> mesuresTerrain,
             Map<String, ExigenceCulture> exigencesCulture) {
 
+        if (mesuresTerrain == null) {
+            throw new IllegalArgumentException(
+                    "Les mesures du terrain sont absentes."
+            );
+        }
+
+        if (exigencesCulture == null || exigencesCulture.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Les exigences de la culture sont absentes."
+            );
+        }
+
         Map<String, Double> scoresCriteres = new LinkedHashMap<>();
 
-        List<CritereNonEvalue> criteresNonEvalues = new ArrayList<>();
+        List<CritereNonEvalue> criteresNonEvalues =
+                new ArrayList<>();
 
-        // Parcourir les exigences de la culture.
-        for (String codeCritere : exigencesCulture.keySet()) {
+        Set<String> criteresAttendus =
+                new LinkedHashSet<>(exigencesCulture.keySet());
 
-            ExigenceCulture exigences = exigencesCulture.get(codeCritere);
+        for (String codeCritere : criteresAttendus) {
 
-            // Vérifier que les quatre bornes sont présentes.
-            if (exigences == null
-                    || exigences.getBorneA() == null
-                    || exigences.getBorneB() == null
-                    || exigences.getBorneC() == null
-                    || exigences.getBorneD() == null) {
-
+            if (codeCritere == null || codeCritere.trim().isEmpty()) {
                 throw new IllegalArgumentException(
-                        "Bornes incomplètes pour le critère : " + codeCritere
+                        "Un critère possède un code invalide."
                 );
             }
 
-            // Vérifier la disponibilité de la mesure.
-            if (!mesuresTerrain.containsKey(codeCritere)
-                    || mesuresTerrain.get(codeCritere) == null) {
+            ExigenceCulture exigence =
+                    exigencesCulture.get(codeCritere);
+
+            if (exigence == null
+                    || exigence.getBorneA() == null
+                    || exigence.getBorneB() == null
+                    || exigence.getBorneC() == null
+                    || exigence.getBorneD() == null) {
+
+                throw new IllegalArgumentException(
+                        "Bornes incomplètes pour le critère : "
+                                + codeCritere
+                );
+            }
+
+            Double mesure = mesuresTerrain.get(codeCritere);
+
+            if (mesure == null) {
 
                 criteresNonEvalues.add(
                         new CritereNonEvalue(
@@ -252,15 +407,19 @@ public class ScoringService {
                 continue;
             }
 
-            double valeur = mesuresTerrain.get(codeCritere);
+            if (!Double.isFinite(mesure)) {
+                throw new IllegalArgumentException(
+                        "Mesure non finie pour le critère : "
+                                + codeCritere
+                );
+            }
 
-            // Calculer la compatibilité avec les exigences.
             double score = scoringTrapezoidal(
-                    valeur,
-                    exigences.getBorneA().doubleValue(),
-                    exigences.getBorneB().doubleValue(),
-                    exigences.getBorneC().doubleValue(),
-                    exigences.getBorneD().doubleValue()
+                    mesure,
+                    exigence.getBorneA().doubleValue(),
+                    exigence.getBorneB().doubleValue(),
+                    exigence.getBorneC().doubleValue(),
+                    exigence.getBorneD().doubleValue()
             );
 
             scoresCriteres.put(codeCritere, score);
@@ -268,13 +427,52 @@ public class ScoringService {
 
         return new ResultatCriteres(
                 scoresCriteres,
-                criteresNonEvalues
+                criteresNonEvalues,
+                criteresAttendus
         );
     }
 
-    /*
-     * Arrondit une valeur à un nombre de décimales donné.
-     */
+    private void verifierScores(Map<String, Double> scores) {
+
+        for (Map.Entry<String, Double> entree : scores.entrySet()) {
+
+            String code = entree.getKey();
+            Double score = entree.getValue();
+
+            if (code == null || code.trim().isEmpty()
+                    || score == null
+                    || !Double.isFinite(score)
+                    || score < 0
+                    || score > 1) {
+
+                throw new IllegalArgumentException(
+                        "Score invalide pour le critère : " + code
+                );
+            }
+        }
+    }
+
+    private void verifierCriteresAttendus(
+            Set<String> criteresAttendus,
+            Map<String, Double> scores) {
+
+        if (criteresAttendus == null || criteresAttendus.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Aucun critère attendu pour cette culture."
+            );
+        }
+
+        if (!criteresAttendus.containsAll(scores.keySet())) {
+            throw new IllegalArgumentException(
+                    "Un score existe pour un critère non attendu."
+            );
+        }
+    }
+
+    private double borner(double valeur) {
+        return Math.max(0.0, Math.min(1.0, valeur));
+    }
+
     private double arrondir(double valeur, int decimales) {
 
         double facteur = Math.pow(10, decimales);

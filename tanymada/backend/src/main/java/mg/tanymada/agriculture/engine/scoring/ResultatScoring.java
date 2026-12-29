@@ -1,5 +1,7 @@
 package mg.tanymada.agriculture.engine.scoring;
 
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
@@ -7,9 +9,17 @@ public class ResultatScoring {
 
     private Double scoreBrut;
     private Double scoreFinal;
+
     private Map<String, Double> scoresGroupes;
     private List<String> criteresBloquants;
+
     private double poidsTotalUtilise;
+
+    private double tauxCouverture;
+
+    private Map<String, Double> tauxCouvertureGroupes;
+
+    private List<String> criteresEliminatoiresInconnus;
 
     public ResultatScoring(
             Double scoreBrut,
@@ -18,11 +28,50 @@ public class ResultatScoring {
             List<String> criteresBloquants,
             double poidsTotalUtilise) {
 
+        this(
+                scoreBrut,
+                scoreFinal,
+                scoresGroupes,
+                criteresBloquants,
+                poidsTotalUtilise,
+                1.0,
+                new LinkedHashMap<>(),
+                new ArrayList<>()
+        );
+    }
+
+    public ResultatScoring(
+            Double scoreBrut,
+            Double scoreFinal,
+            Map<String, Double> scoresGroupes,
+            List<String> criteresBloquants,
+            double poidsTotalUtilise,
+            double tauxCouverture,
+            Map<String, Double> tauxCouvertureGroupes,
+            List<String> criteresEliminatoiresInconnus) {
+
         this.scoreBrut = scoreBrut;
         this.scoreFinal = scoreFinal;
-        this.scoresGroupes = scoresGroupes;
-        this.criteresBloquants = criteresBloquants;
+
+        this.scoresGroupes = scoresGroupes == null
+                ? new LinkedHashMap<>()
+                : new LinkedHashMap<>(scoresGroupes);
+
+        this.criteresBloquants = criteresBloquants == null
+                ? new ArrayList<>()
+                : new ArrayList<>(criteresBloquants);
+
         this.poidsTotalUtilise = poidsTotalUtilise;
+        this.tauxCouverture = tauxCouverture;
+
+        this.tauxCouvertureGroupes = tauxCouvertureGroupes == null
+                ? new LinkedHashMap<>()
+                : new LinkedHashMap<>(tauxCouvertureGroupes);
+
+        this.criteresEliminatoiresInconnus =
+                criteresEliminatoiresInconnus == null
+                        ? new ArrayList<>()
+                        : new ArrayList<>(criteresEliminatoiresInconnus);
     }
 
     public Double getScoreBrut() {
@@ -43,5 +92,17 @@ public class ResultatScoring {
 
     public double getPoidsTotalUtilise() {
         return poidsTotalUtilise;
+    }
+
+    public double getTauxCouverture() {
+        return tauxCouverture;
+    }
+
+    public Map<String, Double> getTauxCouvertureGroupes() {
+        return tauxCouvertureGroupes;
+    }
+
+    public List<String> getCriteresEliminatoiresInconnus() {
+        return criteresEliminatoiresInconnus;
     }
 }
