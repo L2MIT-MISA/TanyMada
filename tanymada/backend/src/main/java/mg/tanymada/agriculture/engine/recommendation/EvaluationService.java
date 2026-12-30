@@ -10,6 +10,7 @@ import java.util.Set;
 import mg.tanymada.agriculture.engine.scoring.*;
 import mg.tanymada.agriculture.models.catalogue.*;
 
+
 public class EvaluationService {
 
     private final ScoringService scoringService;
@@ -70,6 +71,71 @@ public class EvaluationService {
                 statut
         );
     }
+
+
+    public ResultatCulture evaluateCrop(
+        String codeCulture,
+        Map<String, Double> mesuresTerrain,
+        Map<String, ExigenceCulture> exigencesCulture,
+        Map<String, GroupeCriteres> groupesCriteres,
+        Set<String> criteresEliminatoires,
+        String textureTerrain,
+        List<ExigenceTexture> exigencesTexture) {
+
+        if (codeCulture == null || codeCulture.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Le code de culture est obligatoire."
+            );
+        }
+
+        // Ne plus utiliser l'ancien critère numérique argile.
+        Map<String, ExigenceCulture> exigencesFiltrees =
+                new LinkedHashMap<>();
+
+        for (Map.Entry<String, ExigenceCulture> entree
+                : exigencesCulture.entrySet()) {
+
+            if (!"argile".equals(entree.getKey())) {
+                exigencesFiltrees.put(
+                        entree.getKey(),
+                        entree.getValue()
+                );
+            }
+        }
+
+        ResultatCriteres resultatCriteres =
+                scoringService.scoringCriteres(
+                        mesuresTerrain,
+                        exigencesFiltrees,
+                        textureTerrain,
+                        exigencesTexture
+                );
+
+        ResultatScoring resultatGlobal =
+                scoringService.scoringCulture(
+                        resultatCriteres,
+                        groupesCriteres,
+                        criteresEliminatoires
+                );
+
+        String statut = determinerStatut(resultatGlobal);
+
+        return new ResultatCulture(
+                codeCulture,
+                resultatGlobal.getScoreBrut(),
+                resultatGlobal.getScoreFinal(),
+                resultatCriteres.getScoresCriteres(),
+                resultatCriteres.getCriteresNonEvalues(),
+                resultatGlobal.getScoresGroupes(),
+                resultatGlobal.getCriteresBloquants(),
+                resultatGlobal.getPoidsTotalUtilise(),
+                resultatGlobal.getTauxCouverture(),
+                resultatGlobal.getTauxCouvertureGroupes(),
+                resultatGlobal.getCriteresEliminatoiresInconnus(),
+                statut
+        );
+    }
+
 
     /*
      * Évalue toutes les cultures du catalogue.
@@ -171,6 +237,61 @@ public class EvaluationService {
 
         return classementService.rankCultures(
                 resultatsCultures,
+                limite
+        );
+    }
+
+
+
+    public ResultatClassement evaluateAllCrops(
+        Map<String, Double> mesuresTerrain,
+        List<Culture> cultures,
+        Map<String, GroupeCriteres> groupesCriteres,
+        Set<String> criteresEliminatoires,
+        Map<String, List<ExigenceTexture>> exigencesTextures,
+        String textureTerrain,
+        int limite) {
+
+        if (cultures == null || cultures.isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Le catalogue des cultures est absent."
+            );
+        }
+
+        List<ResultatCulture> resultats = new ArrayList<>();
+
+        for (Culture culture : cultures) {
+
+            Map<String, ExigenceCulture> exigences =
+                    new LinkedHashMap<>();
+
+            for (ExigenceCulture exigence : culture.getExigences()) {
+                exigences.put(
+                        exigence.getCodeCritere(),
+                        exigence
+                );
+            }
+
+            List<ExigenceTexture> textures =
+                    exigencesTextures == null
+                            ? null
+                            : exigencesTextures.get(culture.getCode());
+
+            resultats.add(
+                    evaluateCrop(
+                            culture.getCode(),
+                            mesuresTerrain,
+                            exigences,
+                            groupesCriteres,
+                            criteresEliminatoires,
+                            textureTerrain,
+                            textures
+                    )
+            );
+        }
+
+        return classementService.rankCultures(
+                resultats,
                 limite
         );
     }

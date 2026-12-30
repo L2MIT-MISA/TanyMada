@@ -9,8 +9,15 @@ import java.util.Set;
 
 import mg.tanymada.agriculture.models.catalogue.GroupeCriteres;
 import mg.tanymada.agriculture.models.catalogue.ExigenceCulture;
+import mg.tanymada.agriculture.models.catalogue.ExigenceTexture;
+import mg.tanymada.agriculture.engine.recommendation.TextureService ;
+
+
 
 public class ScoringService {
+
+
+    private final TextureService textureService = new TextureService();
 
     /*
      * Calcule la compatibilité d'une valeur avec une plage agronomique.
@@ -429,6 +436,70 @@ public class ScoringService {
                 scoresCriteres,
                 criteresNonEvalues,
                 criteresAttendus
+        );
+    }
+
+
+    public ResultatCriteres scoringCriteres(
+        Map<String, Double> mesuresTerrain,
+        Map<String, ExigenceCulture> exigencesCulture,
+        String textureTerrain,
+        List<ExigenceTexture> exigencesTexture) {
+
+        ResultatCriteres resultatNumerique =
+                scoringCriteres(mesuresTerrain, exigencesCulture);
+
+        Map<String, Double> scores =
+                new LinkedHashMap<>(
+                        resultatNumerique.getScoresCriteres()
+                );
+
+        List<CritereNonEvalue> nonEvalues =
+                new ArrayList<>(
+                        resultatNumerique.getCriteresNonEvalues()
+                );
+
+        Set<String> attendus =
+                new LinkedHashSet<>(
+                        resultatNumerique.getCriteresAttendus()
+                );
+
+        // texture_sol devient un critère attendu.
+        attendus.add("texture_sol");
+
+        String compatibilite = textureService.evaluerCompatibiliteTexture(
+                textureTerrain,
+                exigencesTexture
+        );
+
+        switch (compatibilite) {
+
+            case "OPTIMALE":
+                scores.put("texture_sol", 1.0);
+                break;
+
+            case "TOLEREE":
+                scores.put("texture_sol", 0.5);
+                break;
+
+            case "NON_REPERTORIEE":
+                scores.put("texture_sol", 0.0);
+                break;
+
+            default:
+                nonEvalues.add(
+                        new CritereNonEvalue(
+                                "texture_sol",
+                                "TEXTURE_INCONNUE"
+                        )
+                );
+                break;
+        }
+
+        return new ResultatCriteres(
+                scores,
+                nonEvalues,
+                attendus
         );
     }
 

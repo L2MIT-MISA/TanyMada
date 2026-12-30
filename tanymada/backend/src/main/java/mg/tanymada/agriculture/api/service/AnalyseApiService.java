@@ -116,6 +116,15 @@ public class AnalyseApiService {
                 requete.getMesures()
         );
 
+        if (requete.getTextureSol() != null
+                && !requete.getTextureSol().isBlank()) {
+
+            profil.ajouterTextureSol(
+                    requete.getTextureSol(),
+                    "SAISIE_MANUELLE"
+            );
+        }
+
         return construireAnalyse(
                 profil,
                 "PERSONNELLE"
@@ -216,6 +225,8 @@ public class AnalyseApiService {
                         catalogue.getCultures(),
                         catalogue.getGroupesCriteres(),
                         catalogue.getCriteresEliminatoires(),
+                        catalogue.getExigencesTextures(),
+                        profil.getTextureSol(),
                         LIMITE_RECOMMANDATIONS
                 );
 

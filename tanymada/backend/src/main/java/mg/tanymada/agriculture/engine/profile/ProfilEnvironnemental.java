@@ -5,6 +5,7 @@ import java.time.LocalDate;
 import java.util.Collections;
 import java.util.LinkedHashMap;
 import java.util.Map;
+import java.util.Set;
 
 public class ProfilEnvironnemental {
 
@@ -17,6 +18,9 @@ public class ProfilEnvironnemental {
     private final Map<String, Double> mesuresManuelles;
 
     private final Map<String, String> sourcesAutomatiques;
+
+    private String textureSol;
+    private String sourceTextureSol;
 
     public ProfilEnvironnemental(
             double latitude,
@@ -177,5 +181,41 @@ public class ProfilEnvironnemental {
                 "Le code de l'indicateur est obligatoire."
             );
         }
+    }
+
+    public void ajouterTextureSol(
+        String textureSol,
+        String source) {
+
+        if (textureSol == null || textureSol.isBlank()) {
+            throw new IllegalArgumentException(
+                    "La texture du sol est obligatoire."
+            );
+        }
+
+        String texture = textureSol.trim().toUpperCase();
+
+        if (!Set.of("LEGERE", "MOYENNE", "LOURDE").contains(texture)) {
+            throw new IllegalArgumentException(
+                    "Catégorie de texture invalide."
+            );
+        }
+
+        if (source == null || source.isBlank()) {
+            throw new IllegalArgumentException(
+                    "La source de texture est obligatoire."
+            );
+        }
+
+        this.textureSol = texture;
+        this.sourceTextureSol = source;
+    }
+
+    public String getTextureSol() {
+        return textureSol;
+    }
+
+    public String getSourceTextureSol() {
+        return sourceTextureSol;
     }
 }

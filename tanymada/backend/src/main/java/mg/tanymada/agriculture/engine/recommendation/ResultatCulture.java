@@ -57,7 +57,7 @@ public class ResultatCulture {
                 1.0,
                 new LinkedHashMap<>(),
                 new ArrayList<>(),
-                STATUT_RECOMMANDABLE
+                determinerStatutInitial(scoreFinal, criteresBloquants)
         );
     }
 
@@ -108,6 +108,22 @@ public class ResultatCulture {
                         : new ArrayList<>(criteresEliminatoiresInconnus);
 
         this.statutRecommandation = statutRecommandation;
+    }
+
+
+    private static String determinerStatutInitial(
+            Double scoreFinal,
+            List<String> criteresBloquants) {
+
+        if (scoreFinal == null) {
+            return STATUT_NON_EVALUE;
+        }
+
+        if (criteresBloquants != null && !criteresBloquants.isEmpty()) {
+            return STATUT_BLOQUE;
+        }
+
+        return STATUT_RECOMMANDABLE;
     }
 
     public String getCodeCulture() {
