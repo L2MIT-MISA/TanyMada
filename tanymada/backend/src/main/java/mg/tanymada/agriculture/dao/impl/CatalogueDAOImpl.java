@@ -96,7 +96,7 @@ public class CatalogueDAOImpl implements CatalogueDAO {
             et.statut,
             et.note
         FROM cultures_selectionnees c
-        LEFT JOIN agriculture.exigences_textures et
+        LEFT JOIN agriculture.exigences_textures_cultures et
             ON et.culture_id = c.id
         ORDER BY c.code, et.ecoportcode
         """;

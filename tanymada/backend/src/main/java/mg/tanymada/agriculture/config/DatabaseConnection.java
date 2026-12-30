@@ -50,6 +50,14 @@ public class DatabaseConnection {
             String url = "jdbc:postgresql://"
                     + host + ":" + port + "/" + database;
 
+            try {
+                    Class.forName("org.postgresql.Driver");
+            } catch (ClassNotFoundException e) {
+                throw new SQLException(
+                     "Pilote JDBC PostgreSQL introuvable dans le classpath.",
+                    e
+                );
+            }
             return DriverManager.getConnection(
                     url,
                     user,
