@@ -12,7 +12,8 @@ const ESPACES = [
     desc: "Conseiller agricole, indices miniers, annonces.", dossier: "features/p4-valorisation" },
 ];
 
-export default function HomePage() {
+export default function HomePage() 
+{
   return (
     <main>
       <h1>TanyMada — Plateforme foncière, agricole et minière</h1>

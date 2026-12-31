@@ -1,6 +1,5 @@
-/* Disposition de la page « Exploitation minière » : carte à gauche, résultats à droite */
-
-.mines-grille {
+.mines-grille 
+{
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 16px;

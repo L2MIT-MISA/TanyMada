@@ -1,8 +1,8 @@
-// Annonces vérifiées
-import { useFetch } from "../../common/useFetch";
-import { Annonce } from "../../common/types";
+import { useFetch } from "../../../common/useFetch";
+import { Annonce } from "../../../common/types";
 
-export default function ListingsPage() {
+export default function ListingsPage() 
+{
   const { data, error } = useFetch<Annonce[]>("/listings");
   return (
     <main>

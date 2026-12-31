@@ -1,10 +1,16 @@
 // Conseiller agricole "en 30 secondes"
 import { useState } from "react";
-import { useFetch } from "../../common/useFetch";
+import { useFetch } from "../../../common/useFetch";
 
-interface Advice { confiance: string; avertissement: string; cultures: { nom: string; score: number }[] }
+interface Advice 
+{ 
+    confiance: string; 
+    avertissement: string; 
+    cultures: { nom: string; score: number }[] 
+}
 
-export default function AdvisorPage() {
+export default function AdvisorPage() 
+{
   const [parcelId, setParcelId] = useState("P-001");
   const { data, error } = useFetch<Advice>(`/agriculture/advice?parcelId=${parcelId}`);
   return (

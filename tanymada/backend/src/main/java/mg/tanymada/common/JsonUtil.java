@@ -23,7 +23,8 @@ public final class JsonUtil {
     }
 
     /** Envoie une erreur au format {"message": "..."} (attendu par le front). */
-    public static void erreur(HttpServletResponse resp, int status, String message) throws IOException {
+    public static void erreur(HttpServletResponse resp, int status, String message) throws IOException 
+    {
         envoyer(resp, status, Map.of("message", message));
     }
 
