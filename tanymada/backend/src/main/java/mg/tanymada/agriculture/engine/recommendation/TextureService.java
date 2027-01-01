@@ -1,4 +1,3 @@
-
 package mg.tanymada.agriculture.engine.recommendation;
 
 import java.text.Normalizer;
@@ -14,12 +13,17 @@ public class TextureService {
     public TextureService() {
     }
 
-    /*
-     * Convertit une valeur ECOCROP en catégories de texture.
-     * Les codes peuvent être concaténés :
-     * mediumlight -> MOYENNE + LEGERE
-     * heavymediumlightorganic -> LOURDE + MOYENNE
-     *                              + LEGERE + ORGANIQUE
+    /**
+     * Normalise une valeur ECOCROP en catégories de texture.
+     * <p>
+     * Gère :
+     * <ul>
+     *   <li>codes concaténés (mediumlight, heavymediumlightorganic)</li>
+     *   <li>caractères parasites (ä, å, Ä, Å, quotes, espaces)</li>
+     *   <li>appellations françaises et anglaises</li>
+     * </ul>
+     * <p>
+     * Ne vide JAMAIS les catégories déjà extraites en cas de code inconnu.
      */
     private Set<String> normaliserTextures(String texture) {
 
@@ -29,57 +33,73 @@ public class TextureService {
             return categories;
         }
 
-        String texte = Normalizer.normalize(
-                texture.trim().toLowerCase(Locale.ROOT),
-                Normalizer.Form.NFD
-        ).replaceAll("\\p{M}", "");
+        // 1. Retirer les artefacts d'encodage cassé AVANT la normalisation NFD.
+        //    (ä, å, Ä, Å, quotes). Ces caractères ne sont jamais présents
+        //    dans un code Ecocrop légitime.
+        String texte = texture
+                .replaceAll("[äåÄÅ\"']", "")
+                .trim()
+                .toLowerCase(Locale.ROOT);
 
-        texte = texte.replace("_", "")
-                     .replace("-", "")
-                     .replace(" ", "");
+        // 2. Normalisation Unicode (accents résiduels).
+        texte = Normalizer.normalize(texte, Normalizer.Form.NFD)
+                .replaceAll("\\p{M}", "");
 
-        // Décomposition des codes ECOCROP concaténés.
+        // 3. Retirer les séparateurs (underscore, tiret, espace).
+        texte = texte.replaceAll("[^a-z0-9]", "");
+
+        if (texte.isEmpty()) {
+            return categories;
+        }
+
+        // 4. Décomposition gloutonne des codes ECOCROP concaténés.
         int position = 0;
+        boolean codeReconnu = false;
 
         while (position < texte.length()) {
 
             if (texte.startsWith("heavy", position)) {
                 categories.add("LOURDE");
                 position += 5;
+                codeReconnu = true;
             }
             else if (texte.startsWith("medium", position)) {
                 categories.add("MOYENNE");
                 position += 6;
+                codeReconnu = true;
             }
             else if (texte.startsWith("light", position)) {
                 categories.add("LEGERE");
                 position += 5;
+                codeReconnu = true;
             }
             else if (texte.startsWith("organic", position)) {
                 categories.add("ORGANIQUE");
                 position += 7;
+                codeReconnu = true;
             }
             else if (texte.startsWith("wide", position)) {
-                // Préférence large : toutes les textures minérales.
                 categories.add("LEGERE");
                 categories.add("MOYENNE");
                 categories.add("LOURDE");
                 position += 4;
+                codeReconnu = true;
             }
             else {
-                // Le code n'est pas entièrement interprétable.
-                categories.clear();
+                System.err.println(
+                    "[TextureService] Code ECOCROP non reconnu à la position "
+                    + position + " dans : " + texte
+                );
                 break;
             }
         }
 
-        if (!categories.isEmpty()) {
+        if (codeReconnu) {
             return categories;
         }
 
-        // Appellations françaises et descriptives.
+        // 5. Fallback : appellations françaises et descriptives.
         switch (texte) {
-
             case "legere":
             case "sandy":
             case "sand":
@@ -111,16 +131,19 @@ public class TextureService {
                 break;
 
             default:
-                // Valeur inconnue : aucune catégorie inventée.
+                System.err.println(
+                    "[TextureService] Texture non reconnue : " + texture
+                );
                 break;
         }
 
         return categories;
     }
 
-    /*
-     * Évalue la compatibilité entre la texture du terrain
-     * et les exigences ECOCROP d'une culture.
+    /**
+     * Évalue la compatibilité texture terrain / exigences culture.
+     *
+     * @return OPTIMALE, TOLEREE, NON_REPERTORIEE, INCONNUE
      */
     public String evaluerCompatibiliteTexture(
             String textureTerrain,
@@ -140,39 +163,31 @@ public class TextureService {
         Set<String> tolerees = new LinkedHashSet<>();
 
         for (ExigenceTexture profil : exigencesTexture) {
-
             if (profil == null) {
                 continue;
             }
-
             if (profil.getTexturesOptimales() != null) {
-
                 for (String valeur : profil.getTexturesOptimales()) {
                     optimales.addAll(normaliserTextures(valeur));
                 }
             }
-
             if (profil.getTexturesTolerees() != null) {
-
                 for (String valeur : profil.getTexturesTolerees()) {
                     tolerees.addAll(normaliserTextures(valeur));
                 }
             }
         }
 
-        // Aucun code exploitable dans les exigences.
         if (optimales.isEmpty() && tolerees.isEmpty()) {
             return "INCONNUE";
         }
 
-        // Priorité aux exigences optimales.
         for (String categorie : terrain) {
             if (optimales.contains(categorie)) {
                 return "OPTIMALE";
             }
         }
 
-        // Ensuite, les exigences tolérées.
         for (String categorie : terrain) {
             if (tolerees.contains(categorie)) {
                 return "TOLEREE";

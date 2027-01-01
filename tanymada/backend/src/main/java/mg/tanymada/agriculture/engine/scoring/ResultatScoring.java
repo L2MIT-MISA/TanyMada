@@ -15,7 +15,12 @@ public class ResultatScoring {
 
     private double poidsTotalUtilise;
 
-    private double tauxCouverture;
+    /**
+     * Taux de couverture PONDÉRÉ par le poids des groupes.
+     * Voir aussi ResultatCriteres.getTauxCouverture() qui est
+     * un simple ratio critères évalués / critères attendus.
+     */
+    private double tauxCouverturePonderee;
 
     private Map<String, Double> tauxCouvertureGroupes;
 
@@ -46,7 +51,7 @@ public class ResultatScoring {
             Map<String, Double> scoresGroupes,
             List<String> criteresBloquants,
             double poidsTotalUtilise,
-            double tauxCouverture,
+            double tauxCouverturePonderee,
             Map<String, Double> tauxCouvertureGroupes,
             List<String> criteresEliminatoiresInconnus) {
 
@@ -62,7 +67,7 @@ public class ResultatScoring {
                 : new ArrayList<>(criteresBloquants);
 
         this.poidsTotalUtilise = poidsTotalUtilise;
-        this.tauxCouverture = tauxCouverture;
+        this.tauxCouverturePonderee = tauxCouverturePonderee;
 
         this.tauxCouvertureGroupes = tauxCouvertureGroupes == null
                 ? new LinkedHashMap<>()
@@ -94,8 +99,8 @@ public class ResultatScoring {
         return poidsTotalUtilise;
     }
 
-    public double getTauxCouverture() {
-        return tauxCouverture;
+    public double getTauxCouverturePonderee() {
+        return tauxCouverturePonderee;
     }
 
     public Map<String, Double> getTauxCouvertureGroupes() {

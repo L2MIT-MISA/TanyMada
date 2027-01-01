@@ -1,4 +1,3 @@
-
 package mg.tanymada.agriculture.services;
 
 import java.sql.SQLException;
@@ -28,6 +27,9 @@ public class RecommandationAgricoleService {
     /**
      * Produit les recommandations agricoles à partir
      * d'un profil environnemental déjà constitué.
+     * <p>
+     * CORRECTION BUG #9 : la texture du sol est maintenant transmise
+     * au moteur (surcharge 2 d'evaluateAllCrops).
      */
     public ResultatClassement recommander(
             ProfilEnvironnemental profil)
@@ -35,34 +37,33 @@ public class RecommandationAgricoleService {
 
         if (profil == null) {
             throw new IllegalArgumentException(
-                "Le profil environnemental est obligatoire."
+                    "Le profil environnemental est obligatoire."
             );
         }
 
         // 1. Charger le catalogue agricole.
         CatalogueAgricole catalogue =
-            catalogueService.chargerCatalogueAgricole();
+                catalogueService.chargerCatalogueAgricole();
 
         // 2. Préparer les mesures exploitables par le moteur.
-        Map<String, Double> mesuresTerrain =
-            preparerMesures(profil);
+        Map<String, Double> mesuresTerrain = preparerMesures(profil);
 
-        // 3. Évaluer les cultures et produire le classement.
+        // 3. Évaluer les cultures et produire le classement
+        //    (avec la texture du sol).
         return evaluationService.evaluateAllCrops(
-            mesuresTerrain,
-            catalogue.getCultures(),
-            catalogue.getGroupesCriteres(),
-            catalogue.getCriteresEliminatoires(),
-            LIMITE_RECOMMANDATIONS
+                mesuresTerrain,
+                catalogue.getCultures(),
+                catalogue.getGroupesCriteres(),
+                catalogue.getCriteresEliminatoires(),
+                catalogue.getExigencesTextures(),
+                profil.getTextureSol(),
+                LIMITE_RECOMMANDATIONS
         );
     }
 
     /**
      * Convertit le profil environnemental en mesures
      * directement exploitables par EvaluationService.
-     *
-     * Les données absentes ne sont pas transmises
-     * comme des valeurs nulles.
      */
     private Map<String, Double> preparerMesures(
             ProfilEnvironnemental profil) {

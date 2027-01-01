@@ -1,13 +1,23 @@
 package mg.tanymada.agriculture.engine.recommendation;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 
 public class ClassementService {
 
-    /*
-     * Signature historique conservée.
+    /**
+     * Comparateur stable : score final décroissant.
+     * Les null sont placés en fin (ne devraient jamais arriver ici
+     * car filtrés en amont, mais sécurité).
      */
+    private static final Comparator<ResultatCulture> PAR_SCORE_DESC =
+            Comparator.comparingDouble(
+                    (ResultatCulture r) -> r.getScoreFinal() == null
+                            ? Double.NEGATIVE_INFINITY
+                            : r.getScoreFinal()
+            ).reversed();
+
     public ResultatClassement rankCultures(
             List<ResultatCulture> resultatsCultures,
             int limite) {
@@ -24,21 +34,12 @@ public class ClassementService {
             );
         }
 
-        List<ResultatCulture> culturesEvaluees =
-                new ArrayList<>();
+        List<ResultatCulture> culturesEvaluees = new ArrayList<>();
+        List<ResultatCulture> culturesNonEvaluees = new ArrayList<>();
+        List<ResultatCulture> culturesAdmissibles = new ArrayList<>();
+        List<ResultatCulture> culturesAConfirmer = new ArrayList<>();
 
-        List<ResultatCulture> culturesNonEvaluees =
-                new ArrayList<>();
-
-        List<ResultatCulture> culturesAdmissibles =
-                new ArrayList<>();
-
-        List<ResultatCulture> culturesAConfirmer =
-                new ArrayList<>();
-
-        /*
-         * 1. Séparer les résultats.
-         */
+        // 1. Séparer les résultats.
         for (ResultatCulture resultat : resultatsCultures) {
 
             if (resultat == null) {
@@ -56,42 +57,27 @@ public class ClassementService {
 
             if (resultat.isRecommandable()) {
                 culturesAdmissibles.add(resultat);
-
             } else if (ResultatCulture.STATUT_A_CONFIRMER.equals(
                     resultat.getStatutRecommandation())) {
-
                 culturesAConfirmer.add(resultat);
             }
         }
 
-        /*
-         * 2. Trier le classement complet.
-         */
-        trierParScore(culturesEvaluees);
+        // 2. Trier le classement complet (TimSort stable O(n log n)).
+        culturesEvaluees.sort(PAR_SCORE_DESC);
 
-        /*
-         * 3. Attribuer les rangs globaux.
-         */
+        // 3. Attribuer les rangs globaux.
         for (int i = 0; i < culturesEvaluees.size(); i++) {
             culturesEvaluees.get(i).setClassement(i + 1);
         }
 
-        /*
-         * 4. Trier les cultures admissibles.
-         */
-        trierParScore(culturesAdmissibles);
+        // 4. Trier les cultures admissibles.
+        culturesAdmissibles.sort(PAR_SCORE_DESC);
 
-        /*
-         * 5. Sélectionner les recommandations confirmées.
-         */
-        List<ResultatCulture> recommandations =
-                new ArrayList<>();
-
+        // 5. Sélectionner les recommandations confirmées.
+        List<ResultatCulture> recommandations = new ArrayList<>();
         int nombreRecommandations = Math.min(
-                limite,
-                culturesAdmissibles.size()
-        );
-
+                limite, culturesAdmissibles.size());
         for (int i = 0; i < nombreRecommandations; i++) {
             recommandations.add(culturesAdmissibles.get(i));
         }
@@ -102,28 +88,5 @@ public class ClassementService {
                 culturesNonEvaluees,
                 culturesAConfirmer
         );
-    }
-
-    /*
-     * Tri stable par score final décroissant.
-     */
-    private void trierParScore(
-            List<ResultatCulture> cultures) {
-
-        for (int i = 1; i < cultures.size(); i++) {
-
-            ResultatCulture element = cultures.get(i);
-            int j = i - 1;
-
-            while (j >= 0
-                    && cultures.get(j).getScoreFinal()
-                            < element.getScoreFinal()) {
-
-                cultures.set(j + 1, cultures.get(j));
-                j--;
-            }
-
-            cultures.set(j + 1, element);
-        }
     }
 }

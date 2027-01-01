@@ -5,8 +5,6 @@ import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 
-import mg.tanymada.agriculture.engine.recommendation.ResultatClassement;
-
 public class AnalyseResponse {
 
     private String statut;
@@ -25,96 +23,51 @@ public class AnalyseResponse {
 
     private List<String> criteresManquants;
 
-    private ResultatClassement classement;
+    /**
+     * CORRECTION BUG #11 : DTO léger au lieu de ResultatClassement brut.
+     * Réduit la réponse JSON de ~300 Ko à ~30 Ko.
+     */
+    private ClassementDTO classement;
 
     public AnalyseResponse() {
     }
 
-    public String getStatut() {
-        return statut;
-    }
+    public String getStatut() { return statut; }
+    public void setStatut(String statut) { this.statut = statut; }
 
-    public void setStatut(String statut) {
-        this.statut = statut;
-    }
+    public String getMode() { return mode; }
+    public void setMode(String mode) { this.mode = mode; }
 
-    public String getMode() {
-        return mode;
-    }
+    public double getLatitude() { return latitude; }
+    public void setLatitude(double latitude) { this.latitude = latitude; }
 
-    public void setMode(String mode) {
-        this.mode = mode;
-    }
+    public double getLongitude() { return longitude; }
+    public void setLongitude(double longitude) { this.longitude = longitude; }
 
-    public double getLatitude() {
-        return latitude;
-    }
+    public LocalDate getDateDebut() { return dateDebut; }
+    public void setDateDebut(LocalDate dateDebut) { this.dateDebut = dateDebut; }
 
-    public void setLatitude(double latitude) {
-        this.latitude = latitude;
-    }
+    public LocalDate getDateFin() { return dateFin; }
+    public void setDateFin(LocalDate dateFin) { this.dateFin = dateFin; }
 
-    public double getLongitude() {
-        return longitude;
-    }
-
-    public void setLongitude(double longitude) {
-        this.longitude = longitude;
-    }
-
-    public LocalDate getDateDebut() {
-        return dateDebut;
-    }
-
-    public void setDateDebut(LocalDate dateDebut) {
-        this.dateDebut = dateDebut;
-    }
-
-    public LocalDate getDateFin() {
-        return dateFin;
-    }
-
-    public void setDateFin(LocalDate dateFin) {
-        this.dateFin = dateFin;
-    }
-
-    public LocalDateTime getDateAnalyse() {
-        return dateAnalyse;
-    }
-
+    public LocalDateTime getDateAnalyse() { return dateAnalyse; }
     public void setDateAnalyse(LocalDateTime dateAnalyse) {
         this.dateAnalyse = dateAnalyse;
     }
 
-    public Map<String, Double> getMesures() {
-        return mesures;
+    public Map<String, Double> getMesures() { return mesures; }
+    public void setMesures(Map<String, Double> mesures) { this.mesures = mesures; }
+
+    public Map<String, String> getSources() { return sources; }
+    public void setSources(Map<String, String> sources) { this.sources = sources; }
+
+    public List<String> getCriteresManquants() { return criteresManquants; }
+    public void setCriteresManquants(List<String> c) {
+        this.criteresManquants = c;
     }
 
-    public void setMesures(Map<String, Double> mesures) {
-        this.mesures = mesures;
-    }
-
-    public Map<String, String> getSources() {
-        return sources;
-    }
-
-    public void setSources(Map<String, String> sources) {
-        this.sources = sources;
-    }
-
-    public List<String> getCriteresManquants() {
-        return criteresManquants;
-    }
-
-    public void setCriteresManquants(List<String> criteresManquants) {
-        this.criteresManquants = criteresManquants;
-    }
-
-    public ResultatClassement getClassement() {
-        return classement;
-    }
-
-    public void setClassement(ResultatClassement classement) {
+    public ClassementDTO getClassement() { return classement; }
+    public void setClassement(ClassementDTO classement) {
         this.classement = classement;
     }
 }

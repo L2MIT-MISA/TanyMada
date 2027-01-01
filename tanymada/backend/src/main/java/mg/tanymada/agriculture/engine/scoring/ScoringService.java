@@ -10,17 +10,32 @@ import java.util.Set;
 import mg.tanymada.agriculture.models.catalogue.GroupeCriteres;
 import mg.tanymada.agriculture.models.catalogue.ExigenceCulture;
 import mg.tanymada.agriculture.models.catalogue.ExigenceTexture;
-import mg.tanymada.agriculture.engine.recommendation.TextureService ;
-
-
+import mg.tanymada.agriculture.engine.recommendation.TextureService;
 
 public class ScoringService {
 
+    /** Nom du critère de texture (convention). */
+    private static final String CRITERE_TEXTURE = "texture_sol";
+
+    /** Score final maximal si un critère éliminatoire est bloquant. */
+    private static final double PLAFOND_BLOQUANT = 0.20;
 
     private final TextureService textureService = new TextureService();
 
-    /*
+    // ================================================================
+    // 1. Scoring trapézoïdal
+    // ================================================================
+
+    /**
      * Calcule la compatibilité d'une valeur avec une plage agronomique.
+     * <p>
+     * Trapèze : optimal entre b et c, dégradation linéaire de a à b
+     * et de c à d, nulle en dehors.
+     * <p>
+     * Cas dégénéré important (BUG altitude) : si {@code d == c}, on
+     * considère la borne c comme éliminatoire stricte (au-delà de c,
+     * score = 0.0). C'est la convention pour les critères dont seule
+     * la borne haute est documentée (ex: altitude max).
      */
     public double scoringTrapezoidal(
             double valeur,
@@ -58,24 +73,22 @@ public class ScoringService {
             if (b == a) {
                 return 1.0;
             }
-
             return borner((valeur - a) / (b - a));
         }
 
-        if (valeur > c) {
-            if (d == c) {
-                return 1.0;
-            }
-
-            return borner((d - valeur) / (d - c));
+        // valeur > c
+        if (d == c) {
+            // Cas dégénéré (ex: altitude max seule documentée).
+            // Au-delà de c, la culture n'est plus adaptée.
+            return 0.0;
         }
-
-        return 0.0;
+        return borner((d - valeur) / (d - c));
     }
 
-    /*
-     * Signature historique conservée pour les anciens appels.
-     */
+    // ================================================================
+    // 2. Scoring d'une culture (signature historique)
+    // ================================================================
+
     public ResultatScoring scoringCulture(
             Map<String, Double> scoresCriteres,
             Map<String, GroupeCriteres> groupesCriteres,
@@ -99,9 +112,10 @@ public class ScoringService {
         );
     }
 
-    /*
-     * Nouvelle version interne prenant en compte les critères absents.
-     */
+    // ================================================================
+    // 3. Scoring d'une culture (version interne avec couverture)
+    // ================================================================
+
     public ResultatScoring scoringCulture(
             ResultatCriteres resultatCriteres,
             Map<String, GroupeCriteres> groupesCriteres,
@@ -133,17 +147,12 @@ public class ScoringService {
         verifierCriteresAttendus(criteresAttendus, scoresCriteres);
 
         Map<String, Double> scoresGroupes = new LinkedHashMap<>();
-        Map<String, Double> tauxCouvertureGroupes =
-                new LinkedHashMap<>();
+        Map<String, Double> tauxCouvertureGroupes = new LinkedHashMap<>();
 
         List<String> criteresBloquants = new ArrayList<>();
-        List<String> criteresEliminatoiresInconnus =
-                new ArrayList<>();
+        List<String> criteresEliminatoiresInconnus = new ArrayList<>();
 
-        /*
-         * 1. Identifier les critères éliminatoires bloquants
-         * et ceux dont l'état reste inconnu.
-         */
+        // 1. Identifier critères bloquants et éliminatoires inconnus.
         for (String code : eliminatoires) {
 
             if (code == null || code.trim().isEmpty()) {
@@ -161,14 +170,12 @@ public class ScoringService {
                 continue;
             }
 
-            if (scoresCriteres.get(code) == 0.0) {
+            if (scoresCriteres.get(code).doubleValue() == 0.0) {
                 criteresBloquants.add(code);
             }
         }
 
-        /*
-         * 2. Vérifier l'organisation des critères dans les groupes.
-         */
+        // 2. Agréger par groupe.
         Map<String, String> groupeParCritere = new LinkedHashMap<>();
 
         double poidsTotalTheorique = 0.0;
@@ -185,7 +192,6 @@ public class ScoringService {
                     || groupe == null
                     || groupe.getPoids() == null
                     || groupe.getCriteres() == null) {
-
                 throw new IllegalArgumentException(
                         "Configuration invalide du groupe : " + nomGroupe
                 );
@@ -203,7 +209,6 @@ public class ScoringService {
             int nombreAttendus = 0;
             int nombreEvalues = 0;
             double sommeScores = 0.0;
-
             Set<String> criteresDuGroupe = new LinkedHashSet<>();
 
             for (String code : groupe.getCriteres()) {
@@ -224,8 +229,7 @@ public class ScoringService {
                 if (criteresAttendus.contains(code)) {
 
                     String ancienGroupe = groupeParCritere.putIfAbsent(
-                            code,
-                            nomGroupe
+                            code, nomGroupe
                     );
 
                     if (ancienGroupe != null) {
@@ -245,10 +249,6 @@ public class ScoringService {
                 }
             }
 
-            /*
-             * Les groupes sans critère attendu pour cette culture
-             * ne participent pas à son évaluation.
-             */
             if (nombreAttendus == 0) {
                 continue;
             }
@@ -268,11 +268,6 @@ public class ScoringService {
             }
 
             double scoreGroupe = sommeScores / nombreEvalues;
-
-            /*
-             * Le poids réellement utilisé est proportionnel
-             * à la couverture du groupe.
-             */
             double poidsEffectif = poids * couvertureGroupe;
 
             scoresGroupes.put(
@@ -284,12 +279,8 @@ public class ScoringService {
             poidsTotalUtilise += poidsEffectif;
         }
 
-        /*
-         * 3. Vérifier que tous les critères attendus
-         * appartiennent à un groupe.
-         */
+        // 3. Vérifier que tous les critères attendus ont un groupe.
         for (String code : criteresAttendus) {
-
             if (!groupeParCritere.containsKey(code)) {
                 throw new IllegalStateException(
                         "Le critère " + code
@@ -298,18 +289,13 @@ public class ScoringService {
             }
         }
 
-        /*
-         * 4. Calculer la couverture globale.
-         */
-        double tauxCouverture = poidsTotalTheorique == 0
+        // 4. Taux de couverture pondéré global.
+        double tauxCouverturePonderee = poidsTotalTheorique == 0
                 ? 0.0
                 : poidsTotalUtilise / poidsTotalTheorique;
 
-        /*
-         * 5. Aucun critère disponible.
-         */
+        // 5. Aucun critère évalué.
         if (poidsTotalUtilise == 0.0) {
-
             return new ResultatScoring(
                     null,
                     null,
@@ -322,19 +308,12 @@ public class ScoringService {
             );
         }
 
-        /*
-         * 6. Calcul du score brut et du score final.
-         */
+        // 6. Score brut et final.
         double scoreBrut = sommePonderee / poidsTotalUtilise;
-
         double scoreFinal = scoreBrut;
 
-        /*
-         * Un blocage confirmé plafonne le score.
-         * Une donnée absente ne provoque pas ce plafonnement.
-         */
         if (!criteresBloquants.isEmpty()) {
-            scoreFinal = Math.min(scoreBrut, 0.20);
+            scoreFinal = Math.min(scoreBrut, PLAFOND_BLOQUANT);
         }
 
         return new ResultatScoring(
@@ -343,16 +322,16 @@ public class ScoringService {
                 scoresGroupes,
                 criteresBloquants,
                 arrondir(poidsTotalUtilise, 4),
-                arrondir(tauxCouverture, 4),
+                arrondir(tauxCouverturePonderee, 4),
                 tauxCouvertureGroupes,
                 criteresEliminatoiresInconnus
         );
     }
 
-    /*
-     * Calcule la compatibilité de chaque mesure avec
-     * les exigences agronomiques d'une culture.
-     */
+    // ================================================================
+    // 4. Scoring des critères numériques (sans texture)
+    // ================================================================
+
     public ResultatCriteres scoringCriteres(
             Map<String, Double> mesuresTerrain,
             Map<String, ExigenceCulture> exigencesCulture) {
@@ -370,10 +349,7 @@ public class ScoringService {
         }
 
         Map<String, Double> scoresCriteres = new LinkedHashMap<>();
-
-        List<CritereNonEvalue> criteresNonEvalues =
-                new ArrayList<>();
-
+        List<CritereNonEvalue> criteresNonEvalues = new ArrayList<>();
         Set<String> criteresAttendus =
                 new LinkedHashSet<>(exigencesCulture.keySet());
 
@@ -393,7 +369,6 @@ public class ScoringService {
                     || exigence.getBorneB() == null
                     || exigence.getBorneC() == null
                     || exigence.getBorneD() == null) {
-
                 throw new IllegalArgumentException(
                         "Bornes incomplètes pour le critère : "
                                 + codeCritere
@@ -403,21 +378,15 @@ public class ScoringService {
             Double mesure = mesuresTerrain.get(codeCritere);
 
             if (mesure == null) {
-
                 criteresNonEvalues.add(
-                        new CritereNonEvalue(
-                                codeCritere,
-                                "MESURE_ABSENTE"
-                        )
+                        new CritereNonEvalue(codeCritere, "MESURE_ABSENTE")
                 );
-
                 continue;
             }
 
             if (!Double.isFinite(mesure)) {
                 throw new IllegalArgumentException(
-                        "Mesure non finie pour le critère : "
-                                + codeCritere
+                        "Mesure non finie pour le critère : " + codeCritere
                 );
             }
 
@@ -439,33 +408,58 @@ public class ScoringService {
         );
     }
 
+    // ================================================================
+    // 5. Scoring avec texture (BUG #3 et #5 corrigés)
+    // ================================================================
 
+    /**
+     * Version avec texture.
+     * <ul>
+     *   <li>BUG #3 : si "texture_sol" existe déjà dans les exigences
+     *       numériques (erreur de catalogue), il est retiré proprement.</li>
+     *   <li>BUG #5 : "texture_sol" n'est ajouté à attendus que si
+     *       la culture a des exigences texture documentées.</li>
+     * </ul>
+     */
     public ResultatCriteres scoringCriteres(
-        Map<String, Double> mesuresTerrain,
-        Map<String, ExigenceCulture> exigencesCulture,
-        String textureTerrain,
-        List<ExigenceTexture> exigencesTexture) {
+            Map<String, Double> mesuresTerrain,
+            Map<String, ExigenceCulture> exigencesCulture,
+            String textureTerrain,
+            List<ExigenceTexture> exigencesTexture) {
 
         ResultatCriteres resultatNumerique =
                 scoringCriteres(mesuresTerrain, exigencesCulture);
 
         Map<String, Double> scores =
-                new LinkedHashMap<>(
-                        resultatNumerique.getScoresCriteres()
-                );
+                new LinkedHashMap<>(resultatNumerique.getScoresCriteres());
 
         List<CritereNonEvalue> nonEvalues =
-                new ArrayList<>(
-                        resultatNumerique.getCriteresNonEvalues()
-                );
+                new ArrayList<>(resultatNumerique.getCriteresNonEvalues());
 
         Set<String> attendus =
-                new LinkedHashSet<>(
-                        resultatNumerique.getCriteresAttendus()
-                );
+                new LinkedHashSet<>(resultatNumerique.getCriteresAttendus());
 
-        // texture_sol devient un critère attendu.
-        attendus.add("texture_sol");
+        // BUG #3 : retirer toute trace de "texture_sol" déjà présente.
+        boolean dejaPresent = scores.remove(CRITERE_TEXTURE) != null;
+        dejaPresent |= attendus.remove(CRITERE_TEXTURE);
+        dejaPresent |= nonEvalues.removeIf(
+                c -> CRITERE_TEXTURE.equals(c.getCritere())
+        );
+
+        if (dejaPresent) {
+            System.err.println(
+                    "[ScoringService] 'texture_sol' déjà présent dans les "
+                    + "exigences numériques : remplacé par l'évaluation texture."
+            );
+        }
+
+        // BUG #5 : si la culture n'a AUCUNE exigence texture documentée,
+        // le critère est ignoré (pas ajouté à attendus).
+        if (exigencesTexture == null || exigencesTexture.isEmpty()) {
+            return new ResultatCriteres(scores, nonEvalues, attendus);
+        }
+
+        attendus.add(CRITERE_TEXTURE);
 
         String compatibilite = textureService.evaluerCompatibiliteTexture(
                 textureTerrain,
@@ -473,49 +467,43 @@ public class ScoringService {
         );
 
         switch (compatibilite) {
-
             case "OPTIMALE":
-                scores.put("texture_sol", 1.0);
+                scores.put(CRITERE_TEXTURE, 1.0);
                 break;
 
             case "TOLEREE":
-                scores.put("texture_sol", 0.5);
+                scores.put(CRITERE_TEXTURE, 0.5);
                 break;
 
             case "NON_REPERTORIEE":
-                scores.put("texture_sol", 0.0);
+                scores.put(CRITERE_TEXTURE, 0.0);
                 break;
 
-            default:
+            default: // INCONNUE
                 nonEvalues.add(
                         new CritereNonEvalue(
-                                "texture_sol",
-                                "TEXTURE_INCONNUE"
+                                CRITERE_TEXTURE, "TEXTURE_INCONNUE"
                         )
                 );
                 break;
         }
 
-        return new ResultatCriteres(
-                scores,
-                nonEvalues,
-                attendus
-        );
+        return new ResultatCriteres(scores, nonEvalues, attendus);
     }
 
+    // ================================================================
+    // 6. Validation
+    // ================================================================
+
     private void verifierScores(Map<String, Double> scores) {
-
         for (Map.Entry<String, Double> entree : scores.entrySet()) {
-
             String code = entree.getKey();
             Double score = entree.getValue();
-
             if (code == null || code.trim().isEmpty()
                     || score == null
                     || !Double.isFinite(score)
                     || score < 0
                     || score > 1) {
-
                 throw new IllegalArgumentException(
                         "Score invalide pour le critère : " + code
                 );
@@ -545,9 +533,7 @@ public class ScoringService {
     }
 
     private double arrondir(double valeur, int decimales) {
-
         double facteur = Math.pow(10, decimales);
-
         return Math.round(valeur * facteur) / facteur;
     }
 }

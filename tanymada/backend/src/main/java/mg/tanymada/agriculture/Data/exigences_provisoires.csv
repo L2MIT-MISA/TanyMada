@@ -1,0 +1,151 @@
+culture_code,critere_code,a,b,c,d,unite,ecoportcode,scientificname,source_code,colonnes_source,note,statut
+riz_irrigue,temperature_moyenne,10.0,20.0,30.0,36.0,°C,1574,Oryza sativa,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+riz_irrigue,pluviometrie_annuelle,1000.0,1500.0,2000.0,4000.0,mm/an,1574,Oryza sativa,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+riz_irrigue,ph,4.5,5.5,7.0,9.0,pH,1574,Oryza sativa,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+riz_pluvial,temperature_moyenne,10.0,20.0,30.0,36.0,°C,1574,Oryza sativa,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+riz_pluvial,pluviometrie_annuelle,1000.0,1500.0,2000.0,4000.0,mm/an,1574,Oryza sativa,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+riz_pluvial,ph,4.5,5.5,7.0,9.0,pH,1574,Oryza sativa,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+manioc,temperature_moyenne,10.0,20.0,29.0,35.0,°C,1420,Manihot esculenta,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+manioc,pluviometrie_annuelle,500.0,1000.0,1500.0,5000.0,mm/an,1420,Manihot esculenta,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+manioc,ph,4.0,5.5,8.0,9.0,pH,1420,Manihot esculenta,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+patate_douce,temperature_moyenne,10.0,18.0,28.0,38.0,°C,1265,Ipomoea batatas,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+patate_douce,pluviometrie_annuelle,350.0,750.0,2000.0,5000.0,mm/an,1265,Ipomoea batatas,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+patate_douce,ph,4.0,5.0,7.0,8.7,pH,1265,Ipomoea batatas,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+mais,temperature_moyenne,10.0,18.0,33.0,47.0,°C,2175,Zea mays,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+mais,pluviometrie_annuelle,400.0,600.0,1200.0,1800.0,mm/an,2175,Zea mays,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+mais,ph,4.5,5.0,7.0,8.5,pH,2175,Zea mays,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+canne_a_sucre,temperature_moyenne,15.0,24.0,37.0,41.0,°C,1884,Saccharum officinarum,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+canne_a_sucre,pluviometrie_annuelle,1000.0,1500.0,2000.0,5000.0,mm/an,1884,Saccharum officinarum,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+canne_a_sucre,ph,4.5,5.0,8.0,9.0,pH,1884,Saccharum officinarum,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+cafe,temperature_moyenne,12.0,20.0,30.0,36.0,°C,750,Coffea canephora,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+cafe,pluviometrie_annuelle,900.0,1700.0,3000.0,4000.0,mm/an,750,Coffea canephora,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+cafe,ph,4.0,5.0,6.3,8.0,pH,750,Coffea canephora,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+girofle,temperature_moyenne,20.0,24.0,34.0,38.0,°C,2462,Eugenia aromatica,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+girofle,pluviometrie_annuelle,1200.0,1500.0,3600.0,4000.0,mm/an,2462,Eugenia aromatica,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+girofle,ph,4.5,5.0,6.0,7.0,pH,2462,Eugenia aromatica,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+vanille,temperature_moyenne,10.0,21.0,30.0,33.0,°C,2131,Vanilla planifolia,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+vanille,pluviometrie_annuelle,1500.0,2000.0,2500.0,3000.0,mm/an,2131,Vanilla planifolia,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+vanille,ph,4.3,5.5,7.0,8.0,pH,2131,Vanilla planifolia,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+banane,temperature_moyenne,12.0,23.0,33.0,42.0,°C,7848,Musa acuminata,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+banane,pluviometrie_annuelle,650.0,1200.0,3600.0,5000.0,mm/an,7848,Musa acuminata,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+banane,ph,4.0,5.5,7.5,8.4,pH,7848,Musa acuminata,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+arachide,temperature_moyenne,10.0,22.0,32.0,45.0,°C,2199,Arachis hypogaea,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+arachide,pluviometrie_annuelle,400.0,600.0,1500.0,4000.0,mm/an,2199,Arachis hypogaea,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+arachide,ph,4.5,5.5,6.5,8.5,pH,2199,Arachis hypogaea,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+haricot_sec,temperature_moyenne,7.0,16.0,25.0,32.0,°C,1668,Phaseolus vulgaris,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+haricot_sec,pluviometrie_annuelle,300.0,500.0,2000.0,4300.0,mm/an,1668,Phaseolus vulgaris,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+haricot_sec,ph,4.0,5.5,7.5,9.0,pH,1668,Phaseolus vulgaris,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+mangue,temperature_moyenne,8.0,24.0,30.0,48.0,°C,1416,Mangifera indica,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+mangue,pluviometrie_annuelle,300.0,600.0,1500.0,2600.0,mm/an,1416,Mangifera indica,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+mangue,ph,4.3,5.5,7.5,8.5,pH,1416,Mangifera indica,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+goyave,temperature_moyenne,10.0,20.0,33.0,45.0,°C,1804,Psidium guajava,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+goyave,pluviometrie_annuelle,400.0,1000.0,3000.0,5000.0,mm/an,1804,Psidium guajava,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+goyave,ph,4.0,5.5,7.5,8.5,pH,1804,Psidium guajava,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+noix_de_coco,temperature_moyenne,14.0,22.0,34.0,38.0,°C,744,Cocos nucifera,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+noix_de_coco,pluviometrie_annuelle,650.0,1200.0,2400.0,4000.0,mm/an,744,Cocos nucifera,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+noix_de_coco,ph,4.3,5.0,8.0,8.7,pH,744,Cocos nucifera,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+pomme_de_terre,temperature_moyenne,7.0,15.0,25.0,30.0,°C,1971,Solanum tuberosum,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+pomme_de_terre,pluviometrie_annuelle,250.0,500.0,800.0,2000.0,mm/an,1971,Solanum tuberosum,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+pomme_de_terre,ph,4.2,5.0,6.2,8.5,pH,1971,Solanum tuberosum,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+taro,temperature_moyenne,10.0,21.0,28.0,35.0,°C,758,Colocasia esculenta,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+taro,pluviometrie_annuelle,1000.0,1800.0,2700.0,4100.0,mm/an,758,Colocasia esculenta,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+taro,ph,4.3,5.5,6.5,8.2,pH,758,Colocasia esculenta,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+niebe,temperature_moyenne,15.0,25.0,35.0,40.0,°C,2153,Vigna unguiculata,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+niebe,pluviometrie_annuelle,300.0,500.0,1500.0,4100.0,mm/an,2153,Vigna unguiculata,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+niebe,ph,4.0,5.5,7.5,8.8,pH,2153,Vigna unguiculata,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+cacao,temperature_moyenne,10.0,21.0,32.0,38.0,°C,2074,Theobroma cacao,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+cacao,pluviometrie_annuelle,900.0,1200.0,3000.0,7600.0,mm/an,2074,Theobroma cacao,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+cacao,ph,4.0,5.0,6.5,8.0,pH,2074,Theobroma cacao,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+pois_sec,temperature_moyenne,4.0,10.0,24.0,30.0,°C,1721,Pisum sativum,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+pois_sec,pluviometrie_annuelle,350.0,800.0,1200.0,2500.0,mm/an,1721,Pisum sativum,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+pois_sec,ph,4.5,5.5,7.0,8.3,pH,1721,Pisum sativum,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+ananas,temperature_moyenne,10.0,21.0,30.0,36.0,°C,402,Ananas comosus,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+ananas,pluviometrie_annuelle,550.0,800.0,2500.0,3500.0,mm/an,402,Ananas comosus,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+ananas,ph,3.5,4.5,8.0,9.0,pH,402,Ananas comosus,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+noix_de_cajou,temperature_moyenne,5.0,15.0,35.0,46.0,°C,401,Anacardium occidentale,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+noix_de_cajou,pluviometrie_annuelle,400.0,750.0,1600.0,4000.0,mm/an,401,Anacardium occidentale,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+noix_de_cajou,ph,3.8,4.5,6.5,8.7,pH,401,Anacardium occidentale,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+orange,temperature_moyenne,13.0,20.0,30.0,38.0,°C,720,Citrus sinensis,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+orange,pluviometrie_annuelle,450.0,1200.0,2000.0,2700.0,mm/an,720,Citrus sinensis,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+orange,ph,4.0,5.0,6.0,8.3,pH,720,Citrus sinensis,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+coton,temperature_moyenne,15.0,22.0,36.0,42.0,°C,1160,Gossypium hirsutum,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+coton,pluviometrie_annuelle,450.0,750.0,1200.0,1500.0,mm/an,1160,Gossypium hirsutum,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+coton,ph,5.0,6.0,7.5,9.5,pH,1160,Gossypium hirsutum,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+poivre_noir,temperature_moyenne,10.0,22.0,35.0,40.0,°C,1714,Piper nigrum,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+poivre_noir,pluviometrie_annuelle,2000.0,2500.0,4000.0,5500.0,mm/an,1714,Piper nigrum,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+poivre_noir,ph,5.0,6.0,7.0,7.5,pH,1714,Piper nigrum,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+tomate,temperature_moyenne,7.0,20.0,27.0,35.0,°C,1379,Lycopersicon esculentum,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+tomate,pluviometrie_annuelle,400.0,600.0,1300.0,1800.0,mm/an,1379,Lycopersicon esculentum,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+tomate,ph,5.0,5.5,6.8,7.5,pH,1379,Lycopersicon esculentum,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+pomme,temperature_moyenne,8.0,14.0,27.0,33.0,°C,1407,Malus domestica,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+pomme,pluviometrie_annuelle,500.0,700.0,2500.0,3200.0,mm/an,1407,Malus domestica,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+pomme,ph,4.5,6.0,7.0,8.0,pH,1407,Malus domestica,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+peche,temperature_moyenne,7.0,20.0,33.0,35.0,°C,1796,Prunus persica,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+peche,pluviometrie_annuelle,750.0,900.0,1100.0,1600.0,mm/an,1796,Prunus persica,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+peche,ph,4.5,5.5,6.3,7.5,pH,1796,Prunus persica,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+nectarine,temperature_moyenne,7.0,20.0,33.0,35.0,°C,1796,Prunus persica,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+nectarine,pluviometrie_annuelle,750.0,900.0,1100.0,1600.0,mm/an,1796,Prunus persica,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+nectarine,ph,4.5,5.5,6.3,7.5,pH,1796,Prunus persica,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+avocat,temperature_moyenne,10.0,14.0,40.0,45.0,°C,1659,Persea americana,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+avocat,pluviometrie_annuelle,300.0,500.0,2000.0,2500.0,mm/an,1659,Persea americana,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+avocat,ph,4.5,5.0,5.8,7.0,pH,1659,Persea americana,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+carotte,temperature_moyenne,3.0,15.0,24.0,30.0,°C,871,Daucus carota,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+carotte,pluviometrie_annuelle,400.0,600.0,1200.0,4000.0,mm/an,871,Daucus carota,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+carotte,ph,4.2,5.8,6.8,8.7,pH,871,Daucus carota,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+navet,temperature_moyenne,7.0,10.0,17.0,30.0,°C,3881,Brassica rapa var. rapifera,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+navet,pluviometrie_annuelle,300.0,900.0,1400.0,2000.0,mm/an,3881,Brassica rapa var. rapifera,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+navet,ph,4.3,6.0,6.8,7.5,pH,3881,Brassica rapa var. rapifera,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+raisin,temperature_moyenne,10.0,18.0,30.0,38.0,°C,2160,Vitis vinifera,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+raisin,pluviometrie_annuelle,400.0,700.0,850.0,1200.0,mm/an,2160,Vitis vinifera,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+raisin,ph,4.5,5.5,7.5,8.5,pH,2160,Vitis vinifera,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+sorgho,temperature_moyenne,8.0,22.0,35.0,40.0,°C,48747,Sorghum bicolor,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+sorgho,pluviometrie_annuelle,300.0,400.0,600.0,700.0,mm/an,48747,Sorghum bicolor,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+sorgho,ph,5.0,5.5,7.5,8.0,pH,48747,Sorghum bicolor,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+oignon,temperature_moyenne,4.0,12.0,25.0,30.0,°C,364,Allium cepa,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+oignon,pluviometrie_annuelle,300.0,350.0,600.0,2800.0,mm/an,364,Allium cepa,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+oignon,ph,4.3,6.0,7.0,8.3,pH,364,Allium cepa,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+cannelle,temperature_moyenne,18.0,24.0,30.0,36.0,°C,702,Cinnamomum verum,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+cannelle,pluviometrie_annuelle,1200.0,2000.0,2600.0,3000.0,mm/an,702,Cinnamomum verum,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+cannelle,ph,5.0,5.5,6.5,7.0,pH,702,Cinnamomum verum,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+palmier_a_huile,temperature_moyenne,12.0,20.0,35.0,38.0,°C,972,Elaeis guineensis,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+palmier_a_huile,pluviometrie_annuelle,1000.0,1500.0,3000.0,8000.0,mm/an,972,Elaeis guineensis,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+palmier_a_huile,ph,3.2,4.5,6.0,8.0,pH,972,Elaeis guineensis,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+piment_sec,temperature_moyenne,8.0,17.0,30.0,35.0,°C,618,Capsicum annuum,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+piment_sec,pluviometrie_annuelle,500.0,600.0,1250.0,1700.0,mm/an,618,Capsicum annuum,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+piment_sec,ph,4.5,5.5,6.8,7.0,pH,618,Capsicum annuum,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+pamplemousse,temperature_moyenne,13.0,18.0,32.0,42.0,°C,717,Citrus paradisi,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+pamplemousse,pluviometrie_annuelle,300.0,1500.0,2300.0,4000.0,mm/an,717,Citrus paradisi,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+pamplemousse,ph,6.0,6.5,7.3,8.3,pH,717,Citrus paradisi,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+citron,temperature_moyenne,12.0,15.0,28.0,36.0,°C,714,Citrus limon,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+citron,pluviometrie_annuelle,300.0,1000.0,2300.0,4000.0,mm/an,714,Citrus limon,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+citron,ph,5.5,6.5,7.0,8.0,pH,714,Citrus limon,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+lentille,temperature_moyenne,5.0,15.0,29.0,32.0,°C,7209,Lens culinaris,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+lentille,pluviometrie_annuelle,250.0,600.0,1000.0,2500.0,mm/an,7209,Lens culinaris,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+lentille,ph,4.5,5.5,7.5,8.2,pH,7209,Lens culinaris,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+the,temperature_moyenne,8.0,20.0,30.0,35.0,°C,599,Camellia sinensis,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+the,pluviometrie_annuelle,1000.0,1400.0,2000.0,5000.0,mm/an,599,Camellia sinensis,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+the,ph,4.0,4.5,5.5,6.0,pH,599,Camellia sinensis,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+poire,temperature_moyenne,10.0,20.0,35.0,37.0,°C,1832,Pyrus communis,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+poire,pluviometrie_annuelle,400.0,600.0,900.0,2100.0,mm/an,1832,Pyrus communis,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+poire,ph,4.5,5.5,6.5,8.3,pH,1832,Pyrus communis,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+chou,temperature_moyenne,7.0,15.0,24.0,32.0,°C,554,Brassica oleracea var. capitata,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+chou,pluviometrie_annuelle,300.0,500.0,1000.0,2500.0,mm/an,554,Brassica oleracea var. capitata,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+chou,ph,5.0,6.0,7.5,8.3,pH,554,Brassica oleracea var. capitata,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+haricot_vert,temperature_moyenne,7.0,16.0,25.0,32.0,°C,1668,Phaseolus vulgaris,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+haricot_vert,pluviometrie_annuelle,300.0,500.0,2000.0,4300.0,mm/an,1668,Phaseolus vulgaris,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+haricot_vert,ph,4.0,5.5,7.5,9.0,pH,1668,Phaseolus vulgaris,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+aubergine,temperature_moyenne,9.0,20.0,35.0,40.0,°C,1965,Solanum melongena,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+aubergine,pluviometrie_annuelle,800.0,1200.0,1600.0,4000.0,mm/an,1965,Solanum melongena,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+aubergine,ph,4.3,5.5,6.8,8.5,pH,1965,Solanum melongena,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+laitue,temperature_moyenne,5.0,12.0,21.0,30.0,°C,1313,Lactuca sativa var. capitata,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+laitue,pluviometrie_annuelle,900.0,1100.0,1400.0,4100.0,mm/an,1313,Lactuca sativa var. capitata,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+laitue,ph,4.2,6.0,7.0,7.5,pH,1313,Lactuca sativa var. capitata,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+chicoree,temperature_moyenne,6.0,10.0,30.0,35.0,°C,694,Cichorium intybus,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+chicoree,pluviometrie_annuelle,300.0,1500.0,2500.0,4000.0,mm/an,694,Cichorium intybus,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+chicoree,ph,4.5,6.0,7.5,8.3,pH,694,Cichorium intybus,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+chou_fleur,temperature_moyenne,5.0,10.0,25.0,30.0,°C,553,Brassica oleracea var. botrytis,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+chou_fleur,pluviometrie_annuelle,450.0,600.0,1100.0,1900.0,mm/an,553,Brassica oleracea var. botrytis,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+chou_fleur,ph,5.5,6.0,7.0,8.5,pH,553,Brassica oleracea var. botrytis,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+brocoli,temperature_moyenne,3.0,15.0,24.0,35.0,°C,556,Brassica oleracea var. italica,ecocrop_cgiar_fao,"tmin,topmn,topmx,tmax",Plage de température ECOCROP ; correspondance avec la température moyenne du terrain à valider.,A_VALIDER_AGRONOMIQUEMENT
+brocoli,pluviometrie_annuelle,350.0,900.0,1500.0,2000.0,mm/an,556,Brassica oleracea var. italica,ecocrop_cgiar_fao,"rmin,ropmn,ropmx,rmax",Plage de précipitations annuelles ECOCROP.,A_VALIDER_AGRONOMIQUEMENT
+brocoli,ph,5.5,6.0,6.8,8.5,pH,556,Brassica oleracea var. italica,ecocrop_cgiar_fao,"phmin,phopmn,phopmx,phmax",Plage de pH ECOCROP.,A_VALIDER_AGRONOMIQUEMENT

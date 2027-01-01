@@ -1,0 +1,51 @@
+culture_code,ecoportcode,scientificname,altitude_max_m,source_code,statut,note
+riz_irrigue,1574,Oryza sativa,2500,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+riz_pluvial,1574,Oryza sativa,2500,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+manioc,1420,Manihot esculenta,2000,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+patate_douce,1265,Ipomoea batatas,2800,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+mais,2175,Zea mays,4000,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+canne_a_sucre,1884,Saccharum officinarum,1600,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+cafe,750,Coffea canephora,1300,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+girofle,2462,Eugenia aromatica,900,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+vanille,2131,Vanilla planifolia,600,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+banane,7848,Musa acuminata,2400,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+arachide,2199,Arachis hypogaea,1650,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+haricot_sec,1668,Phaseolus vulgaris,3000,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+mangue,1416,Mangifera indica,1200,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+goyave,1804,Psidium guajava,2000,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+noix_de_coco,744,Cocos nucifera,1500,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+pomme_de_terre,1971,Solanum tuberosum,2800,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+taro,758,Colocasia esculenta,2700,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+niebe,2153,Vigna unguiculata,2000,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+cacao,2074,Theobroma cacao,900,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+pois_sec,1721,Pisum sativum,2700,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+ananas,402,Ananas comosus,1800,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+noix_de_cajou,401,Anacardium occidentale,1200,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+orange,720,Citrus sinensis,2100,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+coton,1160,Gossypium hirsutum,1250,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+poivre_noir,1714,Piper nigrum,2000,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+tomate,1379,Lycopersicon esculentum,2400,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+pomme,1407,Malus domestica,1800,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+peche,1796,Prunus persica,1000,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+nectarine,1796,Prunus persica,1000,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+avocat,1659,Persea americana,2800,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+carotte,871,Daucus carota,2600,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+navet,3881,Brassica rapa var. rapifera,2000,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+raisin,2160,Vitis vinifera,2000,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+sorgho,48747,Sorghum bicolor,2500,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+oignon,364,Allium cepa,2000,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+cannelle,702,Cinnamomum verum,2000,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+palmier_a_huile,972,Elaeis guineensis,1300,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+piment_sec,618,Capsicum annuum,3000,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+pamplemousse,717,Citrus paradisi,800,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+citron,714,Citrus limon,500,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+lentille,7209,Lens culinaris,3800,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+the,599,Camellia sinensis,2200,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+poire,1832,Pyrus communis,2000,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+chou,554,Brassica oleracea var. capitata,2000,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+haricot_vert,1668,Phaseolus vulgaris,3000,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+aubergine,1965,Solanum melongena,50,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+laitue,1313,Lactuca sativa var. capitata,3000,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+chicoree,694,Cichorium intybus,2000,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+chou_fleur,553,Brassica oleracea var. botrytis,2000,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.
+brocoli,556,Brassica oleracea var. italica,2000,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT,Altitude maximale absolue ECOCROP ; ne représente pas une altitude optimale.

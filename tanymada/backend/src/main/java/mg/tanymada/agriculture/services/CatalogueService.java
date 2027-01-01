@@ -1,4 +1,3 @@
-
 package mg.tanymada.agriculture.services;
 
 import mg.tanymada.agriculture.dao.interfaces.CatalogueDAO;
@@ -10,20 +9,17 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
-
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
 public class CatalogueService {
 
-    private CatalogueDAO catalogueDAO;
-
+    private final CatalogueDAO catalogueDAO;
 
     public CatalogueService(CatalogueDAO catalogueDAO) {
         this.catalogueDAO = catalogueDAO;
     }
-
 
     /**
      * Charge le catalogue agricole depuis PostgreSQL
@@ -38,7 +34,6 @@ public class CatalogueService {
         return preparerDonneesCatalogue(donnees);
     }
 
-
     /**
      * Transforme les données brutes en structures
      * directement utilisables par le moteur agricole.
@@ -48,24 +43,26 @@ public class CatalogueService {
     ) {
 
         Map<String, Culture> cultures = new LinkedHashMap<>();
-
-        Map<String, GroupeCriteres> groupesCriteres =
-                new LinkedHashMap<>();
-
+        Map<String, GroupeCriteres> groupesCriteres = new LinkedHashMap<>();
         Map<String, List<ExigenceTexture>> exigencesTextures =
                 new LinkedHashMap<>();
-
-        Map<String, Boolean> flagsEliminatoires =
-                new LinkedHashMap<>();
-
+        Map<String, Boolean> flagsEliminatoires = new LinkedHashMap<>();
 
         // ==========================================
         // 1. Cultures et exigences numériques
         // ==========================================
 
+        int doublonsExigences = 0;
+
         for (LigneCulture ligne : donnees.getLignesCultures()) {
 
             String codeCulture = ligne.getCodeCulture();
+
+            if (codeCulture == null || codeCulture.trim().isEmpty()) {
+                throw new IllegalStateException(
+                        "Ligne culture avec code vide."
+                );
+            }
 
             if (!cultures.containsKey(codeCulture)) {
 
@@ -80,7 +77,21 @@ public class CatalogueService {
 
             String codeCritere = ligne.getCodeCritere();
 
-            if (codeCritere == null) {
+            if (codeCritere == null || codeCritere.trim().isEmpty()) {
+                continue;
+            }
+
+            // BUG #8 : dédupliquer les exigences par codeCritere.
+            // Cas typique : cafe 749 (arabica) + cafe 750 (robusta)
+            // fusionnés sur le même code "cafe" dans la BDD.
+            List<ExigenceCulture> existantes =
+                    cultures.get(codeCulture).getExigences();
+
+            boolean dejaPresente = existantes.stream()
+                    .anyMatch(e -> codeCritere.equals(e.getCodeCritere()));
+
+            if (dejaPresente) {
+                doublonsExigences++;
                 continue;
             }
 
@@ -92,17 +103,12 @@ public class CatalogueService {
                     ligne.getBorneD()
             );
 
-            cultures.get(codeCulture)
-                    .getExigences()
-                    .add(exigence);
-
+            existantes.add(exigence);
 
             // Vérification du statut éliminatoire.
-
             Boolean eliminatoire = ligne.getEstEliminatoire();
 
             if (eliminatoire == null) {
-
                 throw new IllegalStateException(
                         "Statut éliminatoire invalide pour "
                                 + codeCritere + "."
@@ -115,7 +121,6 @@ public class CatalogueService {
                         flagsEliminatoires.get(codeCritere);
 
                 if (!ancienStatut.equals(eliminatoire)) {
-
                     throw new IllegalStateException(
                             "Statut éliminatoire incohérent pour "
                                     + codeCritere + "."
@@ -123,29 +128,29 @@ public class CatalogueService {
                 }
 
             } else {
-
-                flagsEliminatoires.put(
-                        codeCritere,
-                        eliminatoire
-                );
+                flagsEliminatoires.put(codeCritere, eliminatoire);
             }
         }
 
+        if (doublonsExigences > 0) {
+            System.err.println(
+                    "[CatalogueService] " + doublonsExigences
+                    + " exigence(s) dupliquée(s) ignorée(s)."
+                    + " Vérifier la BDD (ex: cafe 749 + 750)."
+            );
+        }
 
         // ==========================================
         // 2. Critères éliminatoires
         // ==========================================
 
-        Set<String> criteresEliminatoires =
-                new LinkedHashSet<>();
+        Set<String> criteresEliminatoires = new LinkedHashSet<>();
 
         for (String code : flagsEliminatoires.keySet()) {
-
-            if (flagsEliminatoires.get(code)) {
+            if (Boolean.TRUE.equals(flagsEliminatoires.get(code))) {
                 criteresEliminatoires.add(code);
             }
         }
-
 
         // ==========================================
         // 3. Groupes et critères
@@ -154,6 +159,10 @@ public class CatalogueService {
         for (LigneGroupe ligne : donnees.getLignesGroupes()) {
 
             String codeGroupe = ligne.getCodeGroupe();
+
+            if (codeGroupe == null || codeGroupe.trim().isEmpty()) {
+                continue;
+            }
 
             if (!groupesCriteres.containsKey(codeGroupe)) {
 
@@ -170,15 +179,13 @@ public class CatalogueService {
             if (codeCritere != null) {
 
                 List<String> criteres =
-                        groupesCriteres.get(codeGroupe)
-                                .getCriteres();
+                        groupesCriteres.get(codeGroupe).getCriteres();
 
                 if (!criteres.contains(codeCritere)) {
                     criteres.add(codeCritere);
                 }
             }
         }
-
 
         // ==========================================
         // 4. Exigences de texture
@@ -188,6 +195,10 @@ public class CatalogueService {
 
             String codeCulture = ligne.getCodeCulture();
 
+            if (codeCulture == null || codeCulture.trim().isEmpty()) {
+                continue;
+            }
+
             Integer ecoportcode = ligne.getEcoportcode();
 
             if (ecoportcode == null) {
@@ -195,11 +206,7 @@ public class CatalogueService {
             }
 
             if (!exigencesTextures.containsKey(codeCulture)) {
-
-                exigencesTextures.put(
-                        codeCulture,
-                        new ArrayList<>()
-                );
+                exigencesTextures.put(codeCulture, new ArrayList<>());
             }
 
             ExigenceTexture exigence = new ExigenceTexture(
@@ -214,14 +221,18 @@ public class CatalogueService {
             exigencesTextures.get(codeCulture).add(exigence);
         }
 
-
         // ==========================================
         // 5. Construction du catalogue final
         // ==========================================
 
-        List<Culture> listeCultures =
-                new ArrayList<>(cultures.values());
+        List<Culture> listeCultures = new ArrayList<>(cultures.values());
 
+        System.out.println(
+                "[CatalogueService] Catalogue chargé : "
+                + listeCultures.size() + " cultures, "
+                + groupesCriteres.size() + " groupes, "
+                + exigencesTextures.size() + " cultures avec texture."
+        );
 
         return new CatalogueAgricole(
                 listeCultures,

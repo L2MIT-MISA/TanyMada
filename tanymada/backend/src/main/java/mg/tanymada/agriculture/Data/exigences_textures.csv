@@ -1,0 +1,53 @@
+culture_code,ecoportcode,scientificname,textures_optimales,textures_tolerees,source_code,statut
+riz_irrigue,1574,Oryza sativa,{wide},{wide},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+riz_pluvial,1574,Oryza sativa,{wide},{wide},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+manioc,1420,Manihot esculenta,{mediumlight},{heavymediumlightorganic},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+patate_douce,1265,Ipomoea batatas,,,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+mais,2175,Zea mays,,,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+canne_a_sucre,1884,Saccharum officinarum,,,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+cafe,749,Coffea arabica,{mediumorganic},{mediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+cafe,750,Coffea canephora,{heavymedium},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+girofle,2462,Eugenia aromatica,{mediumorganic},{heavymediumlightwideorganic},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+vanille,2131,Vanilla planifolia,{mediumorganic},{mediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+banane,2507,Musa balbisiana,{mediumlight},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+banane,7848,Musa acuminata,{mediumorganic},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+arachide,2199,Arachis hypogaea,{medium},{heavymediumlightorganic},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+haricot_sec,1668,Phaseolus vulgaris,{mediumorganic},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+mangue,1416,Mangifera indica,{mediumlight},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+goyave,1804,Psidium guajava,{mediumorganic},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+noix_de_coco,744,Cocos nucifera,{mediumlight},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+pomme_de_terre,1971,Solanum tuberosum,{mediumorganic},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+taro,758,Colocasia esculenta,{mediumorganic},{heavymedium},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+niebe,2153,Vigna unguiculata,{mediumlight},{heavymediumlightwide},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+cacao,2074,Theobroma cacao,{heavyorganic},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+pois_sec,1721,Pisum sativum,{heavymediumlight},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+ananas,402,Ananas comosus,{mediumlight},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+noix_de_cajou,401,Anacardium occidentale,{mediumlight},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+orange,720,Citrus sinensis,{mediumlight},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+coton,1160,Gossypium hirsutum,{heavymedium},{heavymediumlightorganic},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+poivre_noir,1714,Piper nigrum,{heavymedium},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+tomate,1379,Lycopersicon esculentum,{mediumorganic},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+pomme,1407,Malus domestica,{mediumlight},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+peche,1796,Prunus persica,{mediumlight},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+nectarine,1796,Prunus persica,{mediumlight},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+avocat,1659,Persea americana,{medium},{medium},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+carotte,871,Daucus carota,{mediumorganic},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+navet,3881,Brassica rapa var. rapifera,{mediumlight},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+raisin,2160,Vitis vinifera,{mediumorganic},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+sorgho,48747,Sorghum bicolor,{heavymedium},{wide},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+oignon,364,Allium cepa,{mediumorganic},{wideorganic},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+cannelle,702,Cinnamomum verum,{light},{mediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+palmier_a_huile,972,Elaeis guineensis,{heavymedium},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+piment_sec,618,Capsicum annuum,{mediumorganic},{mediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+pamplemousse,717,Citrus paradisi,{mediumlight},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+citron,714,Citrus limon,{mediumlight},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+lentille,7209,Lens culinaris,{heavymedium},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+the,599,Camellia sinensis,{heavymediumlight},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+poire,1832,Pyrus communis,{heavymedium},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+chou,554,Brassica oleracea var. capitata,{mediumorganic},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+haricot_vert,1668,Phaseolus vulgaris,{mediumorganic},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+aubergine,1965,Solanum melongena,{mediumorganic},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+laitue,1313,Lactuca sativa var. capitata,{mediumlight},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+chicoree,694,Cichorium intybus,{medium},{heavymedium},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+chou_fleur,553,Brassica oleracea var. botrytis,{medium},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+brocoli,556,Brassica oleracea var. italica,{mediumorganic},{heavymediumlight},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT

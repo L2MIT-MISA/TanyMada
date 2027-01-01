@@ -195,8 +195,9 @@ public class ProfilEnvironnemental {
 
         String texture = textureSol.trim().toUpperCase();
 
-        if (!Set.of("LEGERE", "MOYENNE", "LOURDE").contains(texture)) {
-            throw new IllegalArgumentException(
+        if (!Set.of("LEGERE", "MOYENNE", "LOURDE", "ORGANIQUE").contains(texture)) 
+        {           
+             throw new IllegalArgumentException(
                     "Catégorie de texture invalide."
             );
         }

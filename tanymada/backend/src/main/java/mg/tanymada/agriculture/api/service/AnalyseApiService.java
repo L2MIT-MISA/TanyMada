@@ -3,12 +3,16 @@ package mg.tanymada.agriculture.api.service;
 import java.sql.SQLException;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.Year;
+import java.time.temporal.ChronoUnit;
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+
+
+import mg.tanymada.agriculture.api.dto.ClassementDTO;
+import mg.tanymada.agriculture.api.dto.ClassementMapper;
 
 import mg.tanymada.agriculture.api.dto.AnalysePersonnelleRequest;
 import mg.tanymada.agriculture.api.dto.AnalyseRequest;
@@ -31,6 +35,9 @@ import mg.tanymada.agriculture.services.CatalogueService;
 public class AnalyseApiService {
 
     private static final int LIMITE_RECOMMANDATIONS = 9;
+
+    /** Nombre minimum de jours de la période analysée. */
+    private static final long DUREE_MINIMALE_JOURS = 365;
 
     private final CollecteurAutomatique collecteurAutomatique;
     private final CollecteurManuel collecteurManuel;
@@ -79,10 +86,7 @@ public class AnalyseApiService {
                         requete.getDateFin()
                 );
 
-        return construireAnalyse(
-                profil,
-                "LOCALISATION"
-        );
+        return construireAnalyse(profil, "LOCALISATION");
     }
 
     /**
@@ -111,10 +115,7 @@ public class AnalyseApiService {
                         requete.getDateFin()
                 );
 
-        collecteurManuel.completer(
-                profil,
-                requete.getMesures()
-        );
+        collecteurManuel.completer(profil, requete.getMesures());
 
         if (requete.getTextureSol() != null
                 && !requete.getTextureSol().isBlank()) {
@@ -125,14 +126,15 @@ public class AnalyseApiService {
             );
         }
 
-        return construireAnalyse(
-                profil,
-                "PERSONNELLE"
-        );
+        return construireAnalyse(profil, "PERSONNELLE");
     }
 
     /**
      * Valide les données communes aux deux parcours.
+     * <p>
+     * CORRECTION BUG #16 : la période n'est plus forcément
+     * une année civile exacte. On accepte toute période
+     * couvrant au moins 365 jours et ne dépassant pas aujourd'hui.
      */
     private void validerRequete(AnalyseRequest requete) {
 
@@ -148,19 +150,13 @@ public class AnalyseApiService {
         if (!Double.isFinite(latitude)
                 || latitude < -90
                 || latitude > 90) {
-
-            throw new IllegalArgumentException(
-                    "Latitude invalide."
-            );
+            throw new IllegalArgumentException("Latitude invalide.");
         }
 
         if (!Double.isFinite(longitude)
                 || longitude < -180
                 || longitude > 180) {
-
-            throw new IllegalArgumentException(
-                    "Longitude invalide."
-            );
+            throw new IllegalArgumentException("Longitude invalide.");
         }
 
         LocalDate debut = requete.getDateDebut();
@@ -178,17 +174,6 @@ public class AnalyseApiService {
             );
         }
 
-        if (debut.getYear() != fin.getYear()
-                || !debut.equals(
-                        LocalDate.of(debut.getYear(), 1, 1))
-                || !fin.equals(
-                        LocalDate.of(fin.getYear(), 12, 31))) {
-
-            throw new IllegalArgumentException(
-                    "Une année civile complète est obligatoire."
-            );
-        }
-
         if (debut.isBefore(LocalDate.of(1940, 1, 1))) {
             throw new IllegalArgumentException(
                     "La période ne peut pas commencer avant 1940."
@@ -201,11 +186,12 @@ public class AnalyseApiService {
             );
         }
 
-        int joursAttendus = Year.of(debut.getYear()).length();
+        long jours = ChronoUnit.DAYS.between(debut, fin) + 1;
 
-        if (joursAttendus != fin.getDayOfYear()) {
+        if (jours < DUREE_MINIMALE_JOURS) {
             throw new IllegalArgumentException(
-                    "La période annuelle est incomplète."
+                    "La période doit couvrir au moins "
+                    + DUREE_MINIMALE_JOURS + " jours."
             );
         }
     }
@@ -250,7 +236,17 @@ public class AnalyseApiService {
                 determinerCriteresManquants(mesures)
         );
 
-        reponse.setClassement(classement);
+        reponse.setClassement(ClassementMapper.versDTO(classement));
+
+        System.out.println(
+                "[AnalyseApiService] Analyse " + mode + " terminée : "
+                + (classement.getRecommandations() == null
+                    ? 0 : classement.getRecommandations().size())
+                + " recommandation(s), "
+                + (classement.getCulturesAConfirmer() == null
+                    ? 0 : classement.getCulturesAConfirmer().size())
+                + " à confirmer."
+        );
 
         return reponse;
     }
@@ -279,7 +275,6 @@ public class AnalyseApiService {
         for (String critere : tousLesCriteres) {
             if (!mesures.containsKey(critere)
                     || mesures.get(critere) == null) {
-
                 manquants.add(critere);
             }
         }

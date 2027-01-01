@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
 
 import mg.tanymada.agriculture.engine.scoring.CritereNonEvalue;
 
@@ -15,6 +16,8 @@ public class ResultatCulture {
     public static final String STATUT_NON_EVALUE = "NON_EVALUE";
 
     private String codeCulture;
+    /** Nom français pour l'affichage frontend (ex: "Riz irrigué"). */
+    private String nomFr;
 
     private Double scoreBrut;
     private Double scoreFinal;
@@ -28,41 +31,18 @@ public class ResultatCulture {
     private double poidsTotalUtilise;
     private Integer classement;
 
-    private double tauxCouverture;
+    private double tauxCouverturePonderee;
     private Map<String, Double> tauxCouvertureGroupes;
 
     private List<String> criteresEliminatoiresInconnus;
 
     private String statutRecommandation;
 
-    public ResultatCulture(
-            String codeCulture,
-            Double scoreBrut,
-            Double scoreFinal,
-            Map<String, Double> scoresCriteres,
-            List<CritereNonEvalue> criteresNonEvalues,
-            Map<String, Double> scoresGroupes,
-            List<String> criteresBloquants,
-            double poidsTotalUtilise) {
-
-        this(
-                codeCulture,
-                scoreBrut,
-                scoreFinal,
-                scoresCriteres,
-                criteresNonEvalues,
-                scoresGroupes,
-                criteresBloquants,
-                poidsTotalUtilise,
-                1.0,
-                new LinkedHashMap<>(),
-                new ArrayList<>(),
-                determinerStatutInitial(scoreFinal, criteresBloquants)
-        );
-    }
+    // ---- Constructeur principal (avec nomFr) ----
 
     public ResultatCulture(
             String codeCulture,
+            String nomFr,
             Double scoreBrut,
             Double scoreFinal,
             Map<String, Double> scoresCriteres,
@@ -70,12 +50,13 @@ public class ResultatCulture {
             Map<String, Double> scoresGroupes,
             List<String> criteresBloquants,
             double poidsTotalUtilise,
-            double tauxCouverture,
+            double tauxCouverturePonderee,
             Map<String, Double> tauxCouvertureGroupes,
             List<String> criteresEliminatoiresInconnus,
             String statutRecommandation) {
 
         this.codeCulture = codeCulture;
+        this.nomFr = nomFr;
         this.scoreBrut = scoreBrut;
         this.scoreFinal = scoreFinal;
 
@@ -96,7 +77,7 @@ public class ResultatCulture {
                 : new ArrayList<>(criteresBloquants);
 
         this.poidsTotalUtilise = poidsTotalUtilise;
-        this.tauxCouverture = tauxCouverture;
+        this.tauxCouverturePonderee = tauxCouverturePonderee;
 
         this.tauxCouvertureGroupes = tauxCouvertureGroupes == null
                 ? new LinkedHashMap<>()
@@ -110,24 +91,47 @@ public class ResultatCulture {
         this.statutRecommandation = statutRecommandation;
     }
 
+    // ---- Constructeur rétro-compatible (sans nomFr) ----
 
-    private static String determinerStatutInitial(
+    public ResultatCulture(
+            String codeCulture,
+            Double scoreBrut,
             Double scoreFinal,
-            List<String> criteresBloquants) {
+            Map<String, Double> scoresCriteres,
+            List<CritereNonEvalue> criteresNonEvalues,
+            Map<String, Double> scoresGroupes,
+            List<String> criteresBloquants,
+            double poidsTotalUtilise,
+            double tauxCouverturePonderee,
+            Map<String, Double> tauxCouvertureGroupes,
+            List<String> criteresEliminatoiresInconnus,
+            String statutRecommandation) {
 
-        if (scoreFinal == null) {
-            return STATUT_NON_EVALUE;
-        }
-
-        if (criteresBloquants != null && !criteresBloquants.isEmpty()) {
-            return STATUT_BLOQUE;
-        }
-
-        return STATUT_RECOMMANDABLE;
+        this(
+                codeCulture,
+                null,
+                scoreBrut,
+                scoreFinal,
+                scoresCriteres,
+                criteresNonEvalues,
+                scoresGroupes,
+                criteresBloquants,
+                poidsTotalUtilise,
+                tauxCouverturePonderee,
+                tauxCouvertureGroupes,
+                criteresEliminatoiresInconnus,
+                statutRecommandation
+        );
     }
+
+    // ---- Getters ----
 
     public String getCodeCulture() {
         return codeCulture;
+    }
+
+    public String getNomFr() {
+        return nomFr;
     }
 
     public Double getScoreBrut() {
@@ -166,8 +170,8 @@ public class ResultatCulture {
         this.classement = classement;
     }
 
-    public double getTauxCouverture() {
-        return tauxCouverture;
+    public double getTauxCouverturePonderee() {
+        return tauxCouverturePonderee;
     }
 
     public Map<String, Double> getTauxCouvertureGroupes() {
@@ -184,5 +188,57 @@ public class ResultatCulture {
 
     public boolean isRecommandable() {
         return STATUT_RECOMMANDABLE.equals(statutRecommandation);
+    }
+
+    // ---- equals / hashCode / toString ----
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (!(o instanceof ResultatCulture)) return false;
+        ResultatCulture that = (ResultatCulture) o;
+        return Double.compare(that.poidsTotalUtilise, poidsTotalUtilise) == 0
+                && Double.compare(that.tauxCouverturePonderee,
+                        tauxCouverturePonderee) == 0
+                && Objects.equals(codeCulture, that.codeCulture)
+                && Objects.equals(nomFr, that.nomFr)
+                && Objects.equals(scoreBrut, that.scoreBrut)
+                && Objects.equals(scoreFinal, that.scoreFinal)
+                && Objects.equals(scoresCriteres, that.scoresCriteres)
+                && Objects.equals(criteresNonEvalues, that.criteresNonEvalues)
+                && Objects.equals(scoresGroupes, that.scoresGroupes)
+                && Objects.equals(criteresBloquants, that.criteresBloquants)
+                && Objects.equals(classement, that.classement)
+                && Objects.equals(tauxCouvertureGroupes, that.tauxCouvertureGroupes)
+                && Objects.equals(criteresEliminatoiresInconnus,
+                        that.criteresEliminatoiresInconnus)
+                && Objects.equals(statutRecommandation, that.statutRecommandation);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(
+                codeCulture, nomFr, scoreBrut, scoreFinal,
+                scoresCriteres, criteresNonEvalues, scoresGroupes,
+                criteresBloquants, poidsTotalUtilise, classement,
+                tauxCouverturePonderee, tauxCouvertureGroupes,
+                criteresEliminatoiresInconnus, statutRecommandation
+        );
+    }
+
+    public double getScoreConfiance() {
+        return tauxCouverturePonderee * 100.0;
+    }
+
+    @Override
+    public String toString() {
+        return "ResultatCulture{" +
+                "code='" + codeCulture + '\'' +
+                ", nomFr='" + nomFr + '\'' +
+                ", scoreFinal=" + scoreFinal +
+                ", statut='" + statutRecommandation + '\'' +
+                ", classement=" + classement +
+                ", tauxCouverturePonderee=" + tauxCouverturePonderee +
+                '}';
     }
 }

@@ -1,4 +1,3 @@
-
 package mg.tanymada.agriculture.dao.impl;
 
 import mg.tanymada.agriculture.config.DatabaseConnection;
@@ -6,11 +5,11 @@ import mg.tanymada.agriculture.dao.interfaces.CatalogueDAO;
 
 import mg.tanymada.agriculture.models.catalogue.*;
 
+import java.sql.Array;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.sql.Array;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -35,7 +34,6 @@ public class CatalogueDAOImpl implements CatalogueDAO {
             GROUP BY c.id, c.code, c.nom_fr
             HAVING COUNT(DISTINCT cr.code) = 4
             ORDER BY c.code
-            LIMIT 50
         )
         SELECT
             cs.code AS code_culture,
@@ -54,7 +52,6 @@ public class CatalogueDAOImpl implements CatalogueDAO {
         ORDER BY cs.code, cr.id
         """;
 
-
     private static final String REQUETE_GROUPES = """
         SELECT
             gc.code AS code_groupe,
@@ -65,7 +62,6 @@ public class CatalogueDAOImpl implements CatalogueDAO {
             ON cr.groupe_id = gc.id
         ORDER BY gc.id, cr.id
         """;
-
 
     private static final String REQUETE_TEXTURES = """
         WITH cultures_selectionnees AS (
@@ -85,7 +81,6 @@ public class CatalogueDAOImpl implements CatalogueDAO {
             GROUP BY c.id, c.code
             HAVING COUNT(DISTINCT cr.code) = 4
             ORDER BY c.code
-            LIMIT 50
         )
         SELECT
             c.code AS code_culture,
@@ -100,7 +95,6 @@ public class CatalogueDAOImpl implements CatalogueDAO {
             ON et.culture_id = c.id
         ORDER BY c.code, et.ecoportcode
         """;
-
 
     @Override
     public CatalogueDonneesBrutes chargerDonnees()
@@ -126,7 +120,6 @@ public class CatalogueDAOImpl implements CatalogueDAO {
         }
     }
 
-
     private List<LigneCulture> chargerCultures(
             Connection connexion
     ) throws SQLException {
@@ -135,7 +128,6 @@ public class CatalogueDAOImpl implements CatalogueDAO {
 
         try (PreparedStatement ps =
                      connexion.prepareStatement(REQUETE_CULTURES);
-
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
@@ -148,10 +140,7 @@ public class CatalogueDAOImpl implements CatalogueDAO {
                         rs.getBigDecimal("borne_b"),
                         rs.getBigDecimal("borne_c"),
                         rs.getBigDecimal("borne_d"),
-                        rs.getObject(
-                                "est_eliminatoire",
-                                Boolean.class
-                        )
+                        rs.getObject("est_eliminatoire", Boolean.class)
                 );
 
                 lignes.add(ligne);
@@ -161,7 +150,6 @@ public class CatalogueDAOImpl implements CatalogueDAO {
         return lignes;
     }
 
-
     private List<LigneGroupe> chargerGroupes(
             Connection connexion
     ) throws SQLException {
@@ -170,7 +158,6 @@ public class CatalogueDAOImpl implements CatalogueDAO {
 
         try (PreparedStatement ps =
                      connexion.prepareStatement(REQUETE_GROUPES);
-
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
@@ -188,7 +175,6 @@ public class CatalogueDAOImpl implements CatalogueDAO {
         return lignes;
     }
 
-
     private List<LigneTexture> chargerTextures(
             Connection connexion
     ) throws SQLException {
@@ -197,7 +183,6 @@ public class CatalogueDAOImpl implements CatalogueDAO {
 
         try (PreparedStatement ps =
                      connexion.prepareStatement(REQUETE_TEXTURES);
-
              ResultSet rs = ps.executeQuery()) {
 
             while (rs.next()) {
@@ -219,7 +204,6 @@ public class CatalogueDAOImpl implements CatalogueDAO {
         return lignes;
     }
 
-
     private List<String> lireTableau(
             ResultSet rs,
             String colonne
@@ -237,12 +221,10 @@ public class CatalogueDAOImpl implements CatalogueDAO {
             Object[] elements = (Object[]) tableau.getArray();
 
             for (Object element : elements) {
-
                 if (element != null) {
                     valeurs.add(element.toString());
                 }
             }
-
         } finally {
             tableau.free();
         }

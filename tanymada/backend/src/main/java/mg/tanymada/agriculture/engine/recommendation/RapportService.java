@@ -98,9 +98,9 @@ public class RapportService {
                 eliminatoire = false;
             }
 
-            boolean bloquant = eliminatoire
-                    && score != null
-                    && score == 0.0;
+           boolean bloquant = eliminatoire
+                && score != null
+                && score.doubleValue() == 0.0;
 
             analyse.put(
                     codeCritere,
