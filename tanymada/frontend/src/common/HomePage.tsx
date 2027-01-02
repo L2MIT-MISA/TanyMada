@@ -10,6 +10,8 @@ const ESPACES = [
     desc: "Régularisation, dépôt de demandes, traitement par l'agent.", dossier: "features/p3-demandes" },
   { to: "/p4", couleur: "#9333ea", personne: "Personne 4", titre: "Agriculture, mines & annonces",
     desc: "Conseiller agricole, indices miniers, annonces.", dossier: "features/p4-valorisation" },
+  { to: "/p5", couleur: "#0891b2", personne: "Personne 5", titre: "Recommandations agricoles",
+    desc: "Suggestions de plantation selon le terrain (climat, sol, relief).", dossier: "features/p5-agriculture" },
 ];
 
 export default function HomePage() 

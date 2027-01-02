@@ -1,0 +1,188 @@
+.agriculture-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.agriculture-map {
+    height: 500px;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #ddd;
+}
+
+.agriculture-toolbar {
+    background: #f9f9f9;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    margin-bottom: 15px;
+}
+
+.agriculture-toolbar h4 {
+    margin: 10px 0 6px;
+    font-size: 0.85rem;
+    color: #666;
+    text-transform: uppercase;
+}
+
+.agriculture-toolbar .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.agriculture-toolbar label {
+    display: flex;
+    flex-direction: column;
+    font-size: 0.85rem;
+    color: #555;
+}
+
+.agriculture-toolbar input,
+.agriculture-toolbar select {
+    padding: 6px 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    margin-top: 4px;
+    font-size: 0.9rem;
+}
+
+.agriculture-toolbar .hint {
+    font-size: 0.8rem;
+    color: #666;
+    font-style: italic;
+    margin: 8px 0;
+}
+
+.agriculture-toolbar .actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.btn-primary, .btn-secondary {
+    flex: 1;
+    padding: 10px;
+    border-radius: 6px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    font-size: 0.9rem;
+}
+
+.btn-primary {
+    background: #16a34a;
+    color: white;
+}
+
+.btn-primary:hover:not(:disabled) {
+    background: #15803d;
+}
+
+.btn-primary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    background: white;
+    color: #555;
+    border: 1px solid #ccc;
+}
+
+.agriculture-results {
+    background: white;
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.culture-card {
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 6px;
+    border-left: 4px solid #ccc;
+    background: #f9f9f9;
+}
+
+.culture-card.reco {
+    border-left-color: #16a34a;
+    background: #f0fdf4;
+}
+
+.culture-card.confirmer {
+    border-left-color: #f59e0b;
+    background: #fffbf0;
+}
+
+.culture-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.9rem;
+}
+
+.culture-header .rank {
+    background: #16a34a;
+    color: white;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    font-weight: 700;
+}
+
+.culture-header .name {
+    flex: 1;
+    color: #16a34a;
+}
+
+.culture-header .score {
+    font-weight: 700;
+    font-size: 1rem;
+}
+
+.culture-header .confiance {
+    font-size: 0.75rem;
+    color: #666;
+}
+
+.limitants, .manquants {
+    font-size: 0.75rem;
+    margin-top: 4px;
+}
+
+.limitants { color: #92400e; }
+.manquants { color: #6b21a8; }
+
+.warning, .erreur {
+    padding: 8px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    margin-bottom: 10px;
+}
+
+.warning {
+    background: #fef3c7;
+    color: #92400e;
+}
+
+.erreur {
+    background: #fee2e2;
+    color: #991b1b;
+}
+
+.small {
+    font-size: 0.8rem;
+    color: #888;
+}
+
+@media (max-width: 900px) {
+    .agriculture-grid {
+        grid-template-columns: 1fr;
+    }
+}

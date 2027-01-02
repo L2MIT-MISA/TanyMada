@@ -38,6 +38,10 @@ public final class ClassementMapper {
         int total = classement.getClassementComplet() == null
                 ? 0 : classement.getClassementComplet().size();
         dto.setNombreTotalEvaluees(total);
+        dto.setDescription(c.getDescription());
+
+        ConseilService conseilService = new ConseilService();
+        dto.setConseils(conseilService.conseilsPour(c));
 
         return dto;
     }

@@ -5,6 +5,9 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+
 /**
  * Version allégée de ResultatClassement pour l'API.
  * <p>
@@ -24,6 +27,10 @@ public class ClassementDTO {
     private List<CultureResultatDTO> aConfirmer;
     private List<CultureResultatDTO> nonEvaluees;
     private int nombreTotalEvaluees;
+    private String description;
+    private List<String> conseils;
+
+
 
     public ClassementDTO() {
         this.recommandations = new ArrayList<>();
@@ -40,10 +47,12 @@ public class ClassementDTO {
                 ? new ArrayList<>() : recommandations;
     }
 
+    @JsonProperty("aConfirmer")
     public List<CultureResultatDTO> getAConfirmer() {
         return aConfirmer;
     }
 
+    @JsonProperty("aConfirmer")
     public void setAConfirmer(List<CultureResultatDTO> aConfirmer) {
         this.aConfirmer = aConfirmer == null
                 ? new ArrayList<>() : aConfirmer;
@@ -64,6 +73,26 @@ public class ClassementDTO {
 
     public void setNombreTotalEvaluees(int nombreTotalEvaluees) {
         this.nombreTotalEvaluees = nombreTotalEvaluees;
+    }
+
+    public String getDescription() 
+    {
+         return description; 
+    }
+
+    public void setDescription(String description) 
+    {
+         this.description = description;
+    }
+
+
+    public List<String> getConseils() { 
+        return conseils; 
+    }
+    
+    public void setConseils(List<String> conseils) {
+        this.conseils = conseils == null
+            ? new ArrayList<>() : conseils;
     }
 
     // ================================================================

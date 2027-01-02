@@ -38,6 +38,9 @@ public class ResultatCulture {
 
     private String statutRecommandation;
 
+    private String description;
+
+
     // ---- Constructeur principal (avec nomFr) ----
 
     public ResultatCulture(
@@ -189,6 +192,11 @@ public class ResultatCulture {
     public boolean isRecommandable() {
         return STATUT_RECOMMANDABLE.equals(statutRecommandation);
     }
+
+    public String getDescription() {
+         return description; 
+    }
+
 
     // ---- equals / hashCode / toString ----
 

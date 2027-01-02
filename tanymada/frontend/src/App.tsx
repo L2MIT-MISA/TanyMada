@@ -7,6 +7,8 @@ import P1Routes from "./features/p1-carte";
 import P2Routes from "./features/p2-comptes";
 import P3Routes from "./features/p3-demandes";
 import P4Routes from "./features/p4-valorisation";
+import P5Routes from "./features/p5-agriculture";
+
 
 export default function App() {
   return (
@@ -17,6 +19,8 @@ export default function App() {
         <Route path="/p2/*" element={<P2Routes />} />
         <Route path="/p3/*" element={<P3Routes />} />
         <Route path="/p4/*" element={<P4Routes />} />
+        <Route path="/p5/*" element={<P5Routes />} />
+
       </Route>
     </Routes>
   );
