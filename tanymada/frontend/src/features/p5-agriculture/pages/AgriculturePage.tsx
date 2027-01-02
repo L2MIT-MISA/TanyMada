@@ -112,7 +112,7 @@ export default function AgriculturePage() {
 
     return (
         <main>
-            <h2>🌱 Recommandations agricoles</h2>
+            <h2> Recommandations agricoles</h2>
             <p>
                 {!point
                     ? "Cliquez sur la carte pour choisir un terrain."

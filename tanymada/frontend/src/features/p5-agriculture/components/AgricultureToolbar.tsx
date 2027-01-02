@@ -36,7 +36,7 @@ export default function AgricultureToolbar({
     return (
         <div className="agriculture-toolbar">
 
-            <h4>📅 Période</h4>
+            <h4> Période</h4>
             <div className="form-row">
                 <label>
                     Du
@@ -50,7 +50,7 @@ export default function AgricultureToolbar({
                 </label>
             </div>
 
-            <h4>🧪 Mesures (optionnel)</h4>
+            <h4> Mesures (optionnel)</h4>
             <div className="form-row">
                 <label>
                     pH du sol
@@ -74,8 +74,8 @@ export default function AgricultureToolbar({
 
             <p className="hint">
                 {aDesMesures
-                    ? "✅ Les recommandations seront fiables."
-                    : "💡 Saisissez pH et texture pour des résultats fiables."}
+                    ? " Les recommandations seront fiables."
+                    : " Saisissez pH et texture pour des résultats fiables."}
             </p>
 
             <div className="actions">
@@ -84,18 +84,18 @@ export default function AgricultureToolbar({
                     disabled={!hasPoint || loading}
                     className="btn-primary"
                 >
-                    {loading ? "⏳ Analyse…" : "🌱 Analyser"}
+                    {loading ? " Analyse…" : " Analyser"}
                 </button>
                 <button
                     onClick={onReset}
                     disabled={loading}
                     className="btn-secondary"
                 >
-                    🔄 Effacer
+                     Effacer
                 </button>
             </div>
 
-            {erreur && <div className="erreur">❌ {erreur}</div>}
+            {erreur && <div className="erreur"> {erreur}</div>}
         </div>
     );
 }

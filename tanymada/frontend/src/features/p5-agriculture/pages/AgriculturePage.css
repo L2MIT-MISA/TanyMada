@@ -186,3 +186,118 @@
         grid-template-columns: 1fr;
     }
 }
+
+/* En-tête cliquable */
+.culture-header {
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.culture-header:hover {
+    background: rgba(0, 0, 0, 0.03);
+    border-radius: 4px;
+}
+
+.culture-header .toggle {
+    font-size: 0.7rem;
+    color: #999;
+    margin-left: 4px;
+}
+
+/* Badges résumés */
+.culture-badges {
+    display: flex;
+    gap: 6px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+}
+
+.badge-limitants {
+    background: #fef3c7;
+    color: #92400e;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+}
+
+.badge-manquants {
+    background: #fce4ec;
+    color: #ad1457;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+}
+
+/* Détails */
+.culture-details {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed #ccc;
+    font-size: 0.85rem;
+}
+
+.culture-details > div {
+    margin-bottom: 10px;
+}
+
+.culture-details strong {
+    display: block;
+    margin-bottom: 4px;
+    color: #333;
+    font-size: 0.85rem;
+}
+
+.culture-details p {
+    margin: 0;
+    color: #555;
+    line-height: 1.5;
+}
+
+.culture-details ul {
+    margin: 0;
+    padding-left: 18px;
+    color: #555;
+}
+
+.culture-details li {
+    margin-bottom: 3px;
+    line-height: 1.4;
+}
+
+/* Barres de groupe */
+.groupes-detail {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.groupe-bar {
+    display: grid;
+    grid-template-columns: 90px 1fr 45px;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.8rem;
+}
+
+.groupe-label {
+    color: #555;
+    font-size: 0.8rem;
+}
+
+.bar-container {
+    height: 8px;
+    background: #e0e0e0;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bar-fill {
+    height: 100%;
+    transition: width 0.3s;
+}
+
+.bar-value {
+    text-align: right;
+    font-weight: 600;
+    color: #333;
+}
