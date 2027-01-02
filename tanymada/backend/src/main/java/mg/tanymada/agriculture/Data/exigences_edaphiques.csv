@@ -1,0 +1,53 @@
+culture_code,ecoportcode,scientificname,profondeur_optimale,profondeur_toleree,fertilite_optimale,fertilite_toleree,salinite_optimale,salinite_toleree,drainage_optimal,drainage_tolere,source_code,statut
+riz_irrigue,1574,Oryza sativa,medium (50-150 cm),shallow (20-50 cm),high,moderate,low (<4 dS/m),low (<4 dS/m),{poorly (saturated >50% of year)},{poorly (saturated >50% of year)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+riz_pluvial,1574,Oryza sativa,medium (50-150 cm),shallow (20-50 cm),high,moderate,low (<4 dS/m),low (<4 dS/m),{poorly (saturated >50% of year)},{poorly (saturated >50% of year)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+manioc,1420,Manihot esculenta,medium (50-150 cm),medium (50-150 cm),moderate,low,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)excessive (dry/moderately dry)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+patate_douce,1265,Ipomoea batatas,medium (50-150 cm),shallow (20-50 cm),high,low,low (<4 dS/m),low (<4 dS/m),,,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+mais,2175,Zea mays,medium (50-150 cm),shallow (20-50 cm),high,low,low (<4 dS/m),medium (4-10 dS/m),,,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+canne_a_sucre,1884,Saccharum officinarum,deep (>>150 cm),medium (50-150 cm),high,moderate,low (<4 dS/m),medium (4-10 dS/m),,,FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+cafe,749,Coffea arabica,deep (>>150 cm),medium (50-150 cm),high,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+cafe,750,Coffea canephora,medium (50-150 cm),shallow (20-50 cm),high,low,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{poorly (saturated >50% of year)well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+girofle,2462,Eugenia aromatica,deep (>>150 cm),medium (50-150 cm),moderate,low,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+vanille,2131,Vanilla planifolia,shallow (20-50 cm),shallow (20-50 cm),high,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+banane,2507,Musa balbisiana,deep (>>150 cm),medium (50-150 cm),high,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+banane,7848,Musa acuminata,deep (>>150 cm),medium (50-150 cm),high,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+arachide,2199,Arachis hypogaea,medium (50-150 cm),medium (50-150 cm),high,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+haricot_sec,1668,Phaseolus vulgaris,medium (50-150 cm),shallow (20-50 cm),moderate,low,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+mangue,1416,Mangifera indica,deep (>>150 cm),medium (50-150 cm),moderate,low,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)excessive (dry/moderately dry)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+goyave,1804,Psidium guajava,medium (50-150 cm),shallow (20-50 cm),high,low,low (<4 dS/m),medium (4-10 dS/m),{well (dry spells)},{poorly (saturated >50% of year)well (dry spells)excessive (dry/moderately dry)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+noix_de_coco,744,Cocos nucifera,deep (>>150 cm),medium (50-150 cm),moderate,low,low (<4 dS/m),medium (4-10 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+pomme_de_terre,1971,Solanum tuberosum,medium (50-150 cm),shallow (20-50 cm),moderate,low,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)excessive (dry/moderately dry)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+taro,758,Colocasia esculenta,medium (50-150 cm),medium (50-150 cm),high,moderate,low (<4 dS/m),medium (4-10 dS/m),{poorly (saturated >50% of year)well (dry spells)},{poorly (saturated >50% of year)well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+niebe,2153,Vigna unguiculata,medium (50-150 cm),shallow (20-50 cm),moderate,low,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)excessive (dry/moderately dry)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+cacao,2074,Theobroma cacao,deep (>>150 cm),medium (50-150 cm),moderate,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+pois_sec,1721,Pisum sativum,medium (50-150 cm),shallow (20-50 cm),moderate,low,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+ananas,402,Ananas comosus,medium (50-150 cm),shallow (20-50 cm),moderate,moderate,low (<4 dS/m),medium (4-10 dS/m),{well (dry spells)},{well (dry spells)excessive (dry/moderately dry)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+noix_de_cajou,401,Anacardium occidentale,deep (>>150 cm),medium (50-150 cm),moderate,low,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)excessive (dry/moderately dry)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+orange,720,Citrus sinensis,deep (>>150 cm),medium (50-150 cm),moderate,low,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+coton,1160,Gossypium hirsutum,deep (>>150 cm),medium (50-150 cm),moderate,moderate,low (<4 dS/m),medium (4-10 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+poivre_noir,1714,Piper nigrum,deep (>>150 cm),medium (50-150 cm),high,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+tomate,1379,Lycopersicon esculentum,shallow (20-50 cm),shallow (20-50 cm),high,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+pomme,1407,Malus domestica,deep (>>150 cm),medium (50-150 cm),high,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+peche,1796,Prunus persica,deep (>>150 cm),medium (50-150 cm),high,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+nectarine,1796,Prunus persica,deep (>>150 cm),medium (50-150 cm),high,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+avocat,1659,Persea americana,deep (>>150 cm),deep (>>150 cm),moderate,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+carotte,871,Daucus carota,medium (50-150 cm),medium (50-150 cm),moderate,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+navet,3881,Brassica rapa var. rapifera,medium (50-150 cm),shallow (20-50 cm),high,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+raisin,2160,Vitis vinifera,deep (>>150 cm),shallow (20-50 cm),moderate,low,low (<4 dS/m),medium (4-10 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+sorgho,48747,Sorghum bicolor,medium (50-150 cm),medium (50-150 cm),high,low,low (<4 dS/m),medium (4-10 dS/m),{well (dry spells)},{well (dry spells)excessive (dry/moderately dry)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+oignon,364,Allium cepa,medium (50-150 cm),shallow (20-50 cm),moderate,low,low (<4 dS/m),medium (4-10 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+cannelle,702,Cinnamomum verum,deep (>>150 cm),medium (50-150 cm),low,low,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+palmier_a_huile,972,Elaeis guineensis,deep (>>150 cm),medium (50-150 cm),high,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+piment_sec,618,Capsicum annuum,medium (50-150 cm),medium (50-150 cm),moderate,moderate,low (<4 dS/m),medium (4-10 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+pamplemousse,717,Citrus paradisi,deep (>>150 cm),medium (50-150 cm),high,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+citron,714,Citrus limon,medium (50-150 cm),medium (50-150 cm),high,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+lentille,7209,Lens culinaris,medium (50-150 cm),shallow (20-50 cm),moderate,low,low (<4 dS/m),medium (4-10 dS/m),{well (dry spells)},{well (dry spells)excessive (dry/moderately dry)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+the,599,Camellia sinensis,deep (>>150 cm),medium (50-150 cm),high,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)excessive (dry/moderately dry)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+poire,1832,Pyrus communis,medium (50-150 cm),shallow (20-50 cm),moderate,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+chou,554,Brassica oleracea var. capitata,shallow (20-50 cm),shallow (20-50 cm),high,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+haricot_vert,1668,Phaseolus vulgaris,medium (50-150 cm),shallow (20-50 cm),moderate,low,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+aubergine,1965,Solanum melongena,medium (50-150 cm),medium (50-150 cm),high,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+laitue,1313,Lactuca sativa var. capitata,shallow (20-50 cm),,moderate,low,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+chicoree,694,Cichorium intybus,medium (50-150 cm),shallow (20-50 cm),moderate,moderate,low (<4 dS/m),medium (4-10 dS/m),{well (dry spells)},{well (dry spells)excessive (dry/moderately dry)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+chou_fleur,553,Brassica oleracea var. botrytis,deep (>>150 cm),shallow (20-50 cm),high,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
+brocoli,556,Brassica oleracea var. italica,medium (50-150 cm),medium (50-150 cm),high,moderate,low (<4 dS/m),low (<4 dS/m),{well (dry spells)},{well (dry spells)},FAO_ECOCROP,A_VALIDER_AGRONOMIQUEMENT
