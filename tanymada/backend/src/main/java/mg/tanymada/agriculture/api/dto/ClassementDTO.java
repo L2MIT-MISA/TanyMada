@@ -10,16 +10,6 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**
  * Version allégée de ResultatClassement pour l'API.
- * <p>
- * Contient :
- * - recommandations (cultures RECOMMANDABLE)
- * - aConfirmer (cultures A_CONFIRMER)
- * - nonEvaluees (cultures non évaluées)
- * - nombreTotalEvaluees (compteur global)
- * <p>
- * Chaque culture expose : code, nomFr, scoreFinal, scoreConfiance,
- * statut, classement, facteurs limitants, critères non évalués,
- * scores par groupe.
  */
 public class ClassementDTO {
 
@@ -27,10 +17,6 @@ public class ClassementDTO {
     private List<CultureResultatDTO> aConfirmer;
     private List<CultureResultatDTO> nonEvaluees;
     private int nombreTotalEvaluees;
-    private String description;
-    private List<String> conseils;
-
-
 
     public ClassementDTO() {
         this.recommandations = new ArrayList<>();
@@ -75,26 +61,6 @@ public class ClassementDTO {
         this.nombreTotalEvaluees = nombreTotalEvaluees;
     }
 
-    public String getDescription() 
-    {
-         return description; 
-    }
-
-    public void setDescription(String description) 
-    {
-         this.description = description;
-    }
-
-
-    public List<String> getConseils() { 
-        return conseils; 
-    }
-    
-    public void setConseils(List<String> conseils) {
-        this.conseils = conseils == null
-            ? new ArrayList<>() : conseils;
-    }
-
     // ================================================================
     // DTO imbriqué
     // ================================================================
@@ -104,14 +70,13 @@ public class ClassementDTO {
         private String codeCulture;
         private String nomFr;
 
+        /** Description agronomique de la culture. */
+        private String description;
+
         /** Score de compatibilité agronomique (0-100). */
         private Double scoreFinal;
 
-        /**
-         * Score de confiance (0-100) = fiabilité des données.
-         * 100 = toutes les mesures sont disponibles.
-         * 60  = 60 % du poids des groupes est couvert.
-         */
+        /** Score de confiance (0-100) = fiabilité des données. */
         private Double scoreConfiance;
 
         private Integer classement;
@@ -120,7 +85,7 @@ public class ClassementDTO {
         /** Critères avec score < 0.7 (facteurs limitants). */
         private List<String> facteursLimitants;
 
-        /** Critères attendus mais non évalués (donnée manquante). */
+        /** Critères attendus mais non évalués. */
         private List<String> criteresNonEvalues;
 
         /** Critères bloquants (éliminatoires à 0). */
@@ -129,11 +94,15 @@ public class ClassementDTO {
         /** Score par groupe (climat, sol, relief). */
         private Map<String, Double> scoresGroupes;
 
+        /** Conseils contextuels selon les facteurs limitants. */
+        private List<String> conseils;
+
         public CultureResultatDTO() {
             this.facteursLimitants = new ArrayList<>();
             this.criteresNonEvalues = new ArrayList<>();
             this.criteresBloquants = new ArrayList<>();
             this.scoresGroupes = new LinkedHashMap<>();
+            this.conseils = new ArrayList<>();
         }
 
         public String getCodeCulture() {
@@ -150,6 +119,14 @@ public class ClassementDTO {
 
         public void setNomFr(String nomFr) {
             this.nomFr = nomFr;
+        }
+
+        public String getDescription() {
+            return description;
+        }
+
+        public void setDescription(String description) {
+            this.description = description;
         }
 
         public Double getScoreFinal() {
@@ -218,6 +195,15 @@ public class ClassementDTO {
         public void setScoresGroupes(Map<String, Double> scoresGroupes) {
             this.scoresGroupes = scoresGroupes == null
                     ? new LinkedHashMap<>() : scoresGroupes;
+        }
+
+        public List<String> getConseils() {
+            return conseils;
+        }
+
+        public void setConseils(List<String> conseils) {
+            this.conseils = conseils == null
+                    ? new ArrayList<>() : conseils;
         }
     }
 }

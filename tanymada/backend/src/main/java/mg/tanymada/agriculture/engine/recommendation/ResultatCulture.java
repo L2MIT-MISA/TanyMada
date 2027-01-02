@@ -197,6 +197,10 @@ public class ResultatCulture {
          return description; 
     }
 
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
 
     // ---- equals / hashCode / toString ----
 

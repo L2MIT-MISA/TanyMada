@@ -15,13 +15,6 @@ public class EvaluationService {
     private final ScoringService scoringService;
     private final ClassementService classementService;
 
-    /**
-     * Seuil de couverture PONDÉRÉE en dessous duquel une culture
-     * passe en statut A_CONFIRMER.
-     * <p>
-     * Attention : ce seuil s'applique au taux de couverture pondéré
-     * (poids des groupes), pas au simple ratio critères évalués / attendus.
-     */
     private static final double COUVERTURE_MINIMALE_PONDEREE = 0.70;
 
     public EvaluationService() {
@@ -30,14 +23,9 @@ public class EvaluationService {
     }
 
     // ================================================================
-    // 1. Factorisation : construction des exigences (BUG #1)
+    // 1. Factorisation : construction des exigences
     // ================================================================
 
-    /**
-     * Construit la Map des exigences d'une culture.
-     * Factorisé pour être partagé par les deux surcharges
-     * d'evaluateAllCrops et garantir une validation identique.
-     */
     private Map<String, ExigenceCulture> extraireExigences(
             Culture culture) {
 
@@ -98,6 +86,7 @@ public class EvaluationService {
     public ResultatCulture evaluateCrop(
             String codeCulture,
             String nomFr,
+            String description,           
             Map<String, Double> mesuresTerrain,
             Map<String, ExigenceCulture> exigencesCulture,
             Map<String, GroupeCriteres> groupesCriteres,
@@ -125,25 +114,20 @@ public class EvaluationService {
         return construireResultat(
                 codeCulture,
                 nomFr,
+                description,             
                 resultatCriteres,
                 resultatGlobal
         );
     }
 
     // ================================================================
-    // 3. evaluateCrop (avec texture) — BUG #2 retiré
+    // 3. evaluateCrop (avec texture)
     // ================================================================
 
-    /**
-     * Version avec texture.
-     * <p>
-     * Le filtre "argile" a été retiré : le moteur ne connaît plus
-     * les critères obsolètes. Si un critère doit être ignoré,
-     * retirez-le du catalogue (BDD ou CSV).
-     */
     public ResultatCulture evaluateCrop(
             String codeCulture,
             String nomFr,
+            String description,           
             Map<String, Double> mesuresTerrain,
             Map<String, ExigenceCulture> exigencesCulture,
             Map<String, GroupeCriteres> groupesCriteres,
@@ -175,6 +159,7 @@ public class EvaluationService {
         return construireResultat(
                 codeCulture,
                 nomFr,
+                description,             
                 resultatCriteres,
                 resultatGlobal
         );
@@ -187,12 +172,13 @@ public class EvaluationService {
     private ResultatCulture construireResultat(
             String codeCulture,
             String nomFr,
+            String description,          
             ResultatCriteres resultatCriteres,
             ResultatScoring resultatGlobal) {
 
         String statut = determinerStatut(resultatGlobal);
 
-        return new ResultatCulture(
+        ResultatCulture resultat = new ResultatCulture(
                 codeCulture,
                 nomFr,
                 resultatGlobal.getScoreBrut(),
@@ -202,11 +188,16 @@ public class EvaluationService {
                 resultatGlobal.getScoresGroupes(),
                 resultatGlobal.getCriteresBloquants(),
                 resultatGlobal.getPoidsTotalUtilise(),
-                resultatGlobal.getTauxCouverturePonderee(),   // ← FIX
+                resultatGlobal.getTauxCouverturePonderee(),
                 resultatGlobal.getTauxCouvertureGroupes(),
                 resultatGlobal.getCriteresEliminatoiresInconnus(),
                 statut
         );
+
+        //  NOUVEAU : setDescription
+        resultat.setDescription(description);
+
+        return resultat;
     }
 
     // ================================================================
@@ -258,6 +249,7 @@ public class EvaluationService {
                 evaluateCrop(
                     codeCulture,
                     culture.getNomFr(),
+                    culture.getDescription(),   
                     mesuresTerrain,
                     exigencesCulture,
                     groupesCriteres,
@@ -273,7 +265,7 @@ public class EvaluationService {
     }
 
     // ================================================================
-    // 6. evaluateAllCrops (avec texture) — BUG #1 corrigé
+    // 6. evaluateAllCrops (avec texture)
     // ================================================================
 
     public ResultatClassement evaluateAllCrops(
@@ -328,6 +320,7 @@ public class EvaluationService {
                 evaluateCrop(
                     codeCulture,
                     culture.getNomFr(),
+                    culture.getDescription(),   
                     mesuresTerrain,
                     exigences,
                     groupesCriteres,
@@ -342,7 +335,7 @@ public class EvaluationService {
     }
 
     // ================================================================
-    // 7. determinerStatut — seuil pondéré
+    // 7. determinerStatut
     // ================================================================
 
     private String determinerStatut(ResultatScoring resultat) {
@@ -359,8 +352,7 @@ public class EvaluationService {
             return ResultatCulture.STATUT_A_CONFIRMER;
         }
 
-        // Ce taux est PONDÉRÉ par le poids des groupes.
-        if (resultat.getTauxCouverturePonderee()        // ← FIX
+        if (resultat.getTauxCouverturePonderee()
                 < COUVERTURE_MINIMALE_PONDEREE) {
             return ResultatCulture.STATUT_A_CONFIRMER;
         }

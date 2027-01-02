@@ -18,7 +18,7 @@ public class CatalogueDAOImpl implements CatalogueDAO {
 
     private static final String REQUETE_CULTURES = """
         WITH cultures_selectionnees AS (
-            SELECT c.id, c.code, c.nom_fr
+            SELECT c.id, c.code, c.nom_fr , c.description 
             FROM agriculture.cultures c
             JOIN agriculture.exigences_cultures ec
                 ON ec.culture_id = c.id
@@ -31,13 +31,14 @@ public class CatalogueDAOImpl implements CatalogueDAO {
                   'ph',
                   'altitude'
               )
-            GROUP BY c.id, c.code, c.nom_fr
+            GROUP BY c.id, c.code, c.nom_fr , c.description 
             HAVING COUNT(DISTINCT cr.code) = 4
             ORDER BY c.code
         )
         SELECT
             cs.code AS code_culture,
             cs.nom_fr,
+            cr.description, 
             cr.code AS code_critere,
             ec.borne_a,
             ec.borne_b,
@@ -135,6 +136,7 @@ public class CatalogueDAOImpl implements CatalogueDAO {
                 LigneCulture ligne = new LigneCulture(
                         rs.getString("code_culture"),
                         rs.getString("nom_fr"),
+                        rs.getString("description"), 
                         rs.getString("code_critere"),
                         rs.getBigDecimal("borne_a"),
                         rs.getBigDecimal("borne_b"),

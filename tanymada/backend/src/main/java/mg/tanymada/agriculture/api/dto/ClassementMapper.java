@@ -6,6 +6,8 @@ import java.util.List;
 import mg.tanymada.agriculture.engine.recommendation.ResultatClassement;
 import mg.tanymada.agriculture.engine.recommendation.ResultatCulture;
 import mg.tanymada.agriculture.engine.scoring.CritereNonEvalue;
+import mg.tanymada.agriculture.services.ConseilService;
+
 
 /**
  * Convertit un ResultatClassement (interne) en ClassementDTO (API).
@@ -13,6 +15,10 @@ import mg.tanymada.agriculture.engine.scoring.CritereNonEvalue;
  * Sépare les scores "internes" (riches) des scores "publics" (allégés).
  */
 public final class ClassementMapper {
+
+    private static final ConseilService CONSEIL_SERVICE =
+            new ConseilService();
+
 
     private ClassementMapper() {
     }
@@ -38,11 +44,7 @@ public final class ClassementMapper {
         int total = classement.getClassementComplet() == null
                 ? 0 : classement.getClassementComplet().size();
         dto.setNombreTotalEvaluees(total);
-        dto.setDescription(c.getDescription());
-
-        ConseilService conseilService = new ConseilService();
-        dto.setConseils(conseilService.conseilsPour(c));
-
+       
         return dto;
     }
 
@@ -71,12 +73,16 @@ public final class ClassementMapper {
 
         dto.setCodeCulture(c.getCodeCulture());
         dto.setNomFr(c.getNomFr());
+        dto.setDescription(c.getDescription());
         dto.setScoreFinal(c.getScoreFinal());
         dto.setClassement(c.getClassement());
         dto.setStatutRecommandation(c.getStatutRecommandation());
         dto.setCriteresBloquants(c.getCriteresBloquants());
         dto.setScoresGroupes(c.getScoresGroupes());
         dto.setScoreConfiance(c.getScoreConfiance());
+
+       
+
 
         // Facteurs limitants : critères évalués avec score < 0.7
         List<String> facteurs = new ArrayList<>();
@@ -96,7 +102,10 @@ public final class ClassementMapper {
                 nonEvalues.add(cn.getCritere());
             }
         }
+
         dto.setCriteresNonEvalues(nonEvalues);
+        dto.setConseils(CONSEIL_SERVICE.conseilsPour(c));
+
 
         return dto;
     }

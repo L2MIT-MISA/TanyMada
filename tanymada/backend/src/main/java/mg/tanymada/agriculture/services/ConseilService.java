@@ -1,16 +1,19 @@
 package mg.tanymada.agriculture.services;
 
-import mg.tanymada.agriculture.engine.recommendation.ResultatCulture;
-
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+
+import mg.tanymada.agriculture.engine.recommendation.ResultatCulture;
+import mg.tanymada.agriculture.engine.scoring.CritereNonEvalue;
 
 /**
  * Génère des conseils contextuels selon les facteurs limitants
  * d'une culture.
  */
 public class ConseilService {
+
+    private static final double SEUIL_FACTEUR_LIMITANT = 0.7;
 
     private static final Map<String, String> MESSAGES_CRITERE = Map.of(
         "temperature_moyenne",
@@ -46,20 +49,39 @@ public class ConseilService {
 
     /**
      * Retourne tous les conseils pour une culture.
+     * <p>
+     * Les facteurs limitants sont recalculés depuis scoresCriteres
+     * (seuil : score &lt; 0.7), comme dans ClassementMapper.
      */
     public List<String> conseilsPour(ResultatCulture culture) {
+
         List<String> conseils = new ArrayList<>();
 
-        if (culture.getFacteursLimitants() != null) {
-            for (String critere : culture.getFacteursLimitants()) {
-                conseils.add(conseilPour(critere));
+        if (culture == null) {
+            return conseils;
+        }
+
+        // 1. Facteurs limitants (critères évalués avec score < 0.7)
+        Map<String, Double> scores = culture.getScoresCriteres();
+        if (scores != null) {
+            for (Map.Entry<String, Double> e : scores.entrySet()) {
+                Double score = e.getValue();
+                if (score != null
+                        && score < SEUIL_FACTEUR_LIMITANT) {
+                    conseils.add(conseilPour(e.getKey()));
+                }
             }
         }
 
-        if (culture.getCriteresNonEvalues() != null) {
-            for (var cn : culture.getCriteresNonEvalues()) {
-                conseils.add("Mesurez " + cn.getCritere()
-                    + " pour affiner la recommandation.");
+        // 2. Critères non évalués (donnée manquante)
+        List<CritereNonEvalue> nonEvalues =
+                culture.getCriteresNonEvalues();
+        if (nonEvalues != null) {
+            for (CritereNonEvalue cn : nonEvalues) {
+                conseils.add(
+                    "Mesurez " + cn.getCritere()
+                    + " pour affiner la recommandation."
+                );
             }
         }
 

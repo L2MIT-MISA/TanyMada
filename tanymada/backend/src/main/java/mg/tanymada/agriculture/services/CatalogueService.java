@@ -69,6 +69,7 @@ public class CatalogueService {
                 Culture culture = new Culture(
                         codeCulture,
                         ligne.getNomFr(),
+                        ligne.getDescription(),  
                         new ArrayList<>()
                 );
 

@@ -6,6 +6,7 @@ public class LigneCulture {
 
     private String codeCulture;
     private String nomFr;
+    private String description;
     private String codeCritere;
 
     private BigDecimal borneA;
@@ -15,9 +16,13 @@ public class LigneCulture {
 
     private Boolean estEliminatoire;
 
+    
+
+
     public LigneCulture(
             String codeCulture,
             String nomFr,
+            String description, 
             String codeCritere,
             BigDecimal borneA,
             BigDecimal borneB,
@@ -27,6 +32,7 @@ public class LigneCulture {
     ) {
         this.codeCulture = codeCulture;
         this.nomFr = nomFr;
+        this.description = description;
         this.codeCritere = codeCritere;
         this.borneA = borneA;
         this.borneB = borneB;
@@ -66,4 +72,9 @@ public class LigneCulture {
     public Boolean getEstEliminatoire() {
         return estEliminatoire;
     }
+
+    public String getDescription() {
+        return description;
+    }
+
 }
